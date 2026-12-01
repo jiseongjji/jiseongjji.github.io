@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디아블로4 명품화 계산기 – 품질 25까지 몇 번? 캡스톤 확률 (시즌 16 기준)</title>
+<meta name="description" content="디아블로4 명품화(Masterworking)로 품질 25를 채우는 데 필요한 횟수 분포와, 마지막 50% 보너스가 원하는 옵션에 붙을 확률·재굴림 횟수를 계산합니다. 2.5.0 공식 패치 노트 기준, 시즌 16(3.3.0)에서 변경 없음 확인.">
+<link rel="canonical" href="https://jiseongjji.github.io/diablo4/">
+<meta property="og:title" content="디아블로4 명품화 계산기 – 품질·캡스톤 확률">
+<meta property="og:description" content="품질 25까지 필요한 명품화 횟수, 캡스톤 보너스가 원하는 옵션에 붙을 확률">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jiseongjji.github.io/diablo4/">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../">틈새<span>계산기</span></a>
+    <nav><a href="../">전체 계산기</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumb"><a href="../">홈</a> › 게임</div>
+    <h1>디아블로4 명품화 계산기</h1>
+    <p class="lead">시즌 11(2.5.0)부터 명품화는 “품질(Quality)”을 올리는 방식으로 바뀌었습니다. 한 번에 품질이 2~5씩 올라 25에서 끝나고, 마지막에 무작위 옵션 하나가 50% 강화돼요. 몇 번 더 해야 끝나는지, 그 보너스가 원하는 옵션에 붙을 때까지 몇 번 굴려야 하는지 계산합니다.</p>
+
+    <div class="card">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-quality" aria-controls="panel-quality" aria-selected="true">품질 25까지 횟수</button>
+        <button role="tab" id="tab-capstone" aria-controls="panel-capstone" aria-selected="false">캡스톤 보너스 확률</button>
+      </div>
+
+      <section class="panel" id="panel-quality" role="tabpanel" aria-labelledby="tab-quality">
+        <div class="row">
+          <div class="field">
+            <label for="qNow">지금 품질</label>
+            <input id="qNow" type="text" inputmode="numeric" value="0" autocomplete="off">
+            <div class="hint">0~24</div>
+          </div>
+          <div class="field">
+            <label for="qPlan">이번에 할 명품화 횟수</label>
+            <input id="qPlan" type="text" inputmode="numeric" value="7" autocomplete="off">
+          </div>
+        </div>
+        <div class="result" id="qResult" aria-live="polite"></div>
+        <h3>횟수별 확률</h3>
+        <div class="table-scroll">
+          <table id="qTable">
+            <thead><tr><th>명품화 횟수</th><th>이 횟수에 끝날 확률</th><th>이 횟수 안에 끝날 확률</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-capstone" role="tabpanel" aria-labelledby="tab-capstone" hidden>
+        <div class="row">
+          <div class="field">
+            <label for="cAffix">아이템의 옵션 수</label>
+            <input id="cAffix" type="text" inputmode="numeric" value="5" autocomplete="off">
+            <div class="hint">기본 옵션 4개 + 담금질 1개라면 5</div>
+          </div>
+          <div class="field">
+            <label for="cGood">만족하는 옵션 수</label>
+            <input id="cGood" type="text" inputmode="numeric" value="1" autocomplete="off">
+            <div class="hint">이 중 하나에만 붙어도 되는 옵션 개수</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="cTries">재굴림 할 횟수</label>
+            <input id="cTries" type="text" inputmode="numeric" value="5" autocomplete="off">
+            <div class="hint">처음 붙는 1번은 빼고 셉니다</div>
+          </div>
+          <div class="field">
+            <label for="cCost">재굴림 1회 비용 (선택)</label>
+            <input id="cCost" type="text" inputmode="numeric" value="" placeholder="게임에서 본 재료 수" autocomplete="off">
+          </div>
+        </div>
+        <div class="result" id="cResult" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <div class="note"><strong>계산 가정:</strong> 블리자드는 품질 상승량(2~5)과 캡스톤 대상 옵션을 “무작위”라고만 밝히고 각 값의 확률은 공개하지 않았습니다. 이 계산기는 2, 3, 4, 5가 각각 25%로 같은 확률이고, 캡스톤도 모든 옵션에 같은 확률로 붙는다고 가정합니다. 실제 게임과 다를 수 있으니 대략적인 기준으로 보세요.</div>
+
+    <h2>사용법</h2>
+    <p><strong>품질 25까지 횟수</strong> 탭에서는 아이템의 지금 품질과 이번에 투자할 명품화 횟수를 넣습니다. 그 횟수 안에 품질 25를 채울 확률과, 평균적으로 몇 번이 더 필요한지가 나옵니다. 아래 표를 보면 “운이 좋으면 몇 번, 나쁘면 몇 번”인지 한눈에 보여요. 재료(Obducite)가 몇 번분 남았는지 셀 때 쓰면 좋습니다.</p>
+    <p><strong>캡스톤 보너스 확률</strong> 탭에서는 품질 25에서 받는 50% 강화가 원하는 옵션에 붙을 확률을 계산합니다. 예를 들어 옵션 5개 중 “치명타 피해”에만 붙길 바란다면 옵션 수 5, 만족하는 옵션 수 1을 넣으면 됩니다.</p>
+
+    <h2>계산 원리</h2>
+    <h3>품질 25까지 몇 번?</h3>
+    <p>한 번 명품화할 때마다 품질이 2~5 중 하나만큼 오르고, 25를 넘으면 25에서 멈춘다고 봅니다. “지금 품질에서 n번 했을 때 품질이 얼마일 확률”을 한 단계씩 쌓아 가는 방식(동적 계획법)으로 정확한 분포를 구합니다. 0에서 시작하면 운이 가장 좋을 때 5번(5+5+5+5+5), 가장 나쁠 때 13번(2를 12번 하면 24라서 한 번 더)이 걸리고, 평균은 약 7.6번입니다.</p>
+    <h3>캡스톤이 원하는 옵션에 붙을 확률</h3>
+    <p>옵션이 m개이고 그중 만족하는 옵션이 g개라면, 한 번에 원하는 곳에 붙을 확률은 g ÷ m입니다. 처음 붙을 때 1번, 그 뒤 재굴림 r번까지 합쳐 총 r+1번 기회가 있으니, 한 번이라도 성공할 확률은 1 − (1 − g/m)<sup>r+1</sup>입니다. 옵션 5개 중 1개를 노린다면 한 번에 20%, 재굴림 5번까지 하면 약 73.8%입니다.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>명품화가 예전과 뭐가 달라졌나요?</summary>
+      <p>시즌 11(2.5.0) 이전에는 명품화가 옵션 수치를 직접 올리고 4·8·12단계에서 무작위 옵션이 크게 강화되는 방식이었습니다. 지금은 품질(Quality)을 올리고, 품질 1당 모든 옵션 수치가 1%씩 오릅니다. 2.5.0에서 상승량이 1~3에서 2~5로, 최대치가 20에서 25로 늘었고, 품질 25를 채우면 무작위 옵션 하나가 50% 강화됩니다. 2026년 12월 1일 시작된 시즌 16(3.3.0) 패치 노트에는 명품화 변경 사항이 없습니다.</p>
+    </details>
+    <details>
+      <summary>캡스톤 보너스가 담금질 옵션에도 붙나요?</summary>
+      <p>네. 2.5.0 공식 패치 노트에 50% 강화는 담금질(Tempering) 옵션에도 붙을 수 있다고 적혀 있습니다. 그래서 옵션 수를 셀 때 담금질 옵션도 포함해야 합니다. 일반 아이템은 기본 옵션 4개에 담금질 1개라 보통 5를 넣으면 됩니다.</p>
+    </details>
+    <details>
+      <summary>재료는 얼마나 드나요?</summary>
+      <p>공식 패치 노트는 품질이 오를수록 비용이 기하급수적으로 늘어난다고 하면서, 예시로 품질 0에서 Obducite 10개, 5에서 25개, 15에서 66개, 25에서 100개를 들었습니다. 전체 비용표는 공개되지 않아서 이 계산기는 횟수만 계산합니다. 정확한 재료 수는 게임의 명품화 화면에서 확인하세요.</p>
+    </details>
+    <details>
+      <summary>담금질도 확률 계산이 필요한가요?</summary>
+      <p>지금은 크게 필요 없습니다. 아이템당 담금질 옵션은 1개만 붙고, 레시피에서 원하는 옵션을 직접 고르는 방식으로 바뀌었어요. 수치만 범위 안에서 무작위로 정해지고, 횟수가 떨어지면 복원 두루마리(Scroll of Restoration)로 횟수를 되돌릴 수 있습니다. 시즌 16에는 담금질 옵션을 상급 옵션으로 올리는 “상급 담금질” 큐브 레시피가 추가되었습니다.</p>
+    </details>
+    <details>
+      <summary>확률이 정확한가요?</summary>
+      <p>품질 2~5, 최대 25, 캡스톤 50% 같은 규칙은 공식 패치 노트에서 확인한 값입니다. 다만 각 값이 나올 확률은 블리자드가 공개하지 않아 같은 확률로 가정했어요. 시즌이 바뀌어 규칙이 달라지면 이 페이지도 갱신합니다.</p>
+    </details>
+
+    <h2>출처와 기준일</h2>
+    <ul class="source">
+      <li>품질 상승량 2~5, 최대 품질 25, 품질 1당 1%, 캡스톤 50%(담금질 옵션 포함), Obducite 비용 예시, 담금질 상급 옵션 확률: <a href="https://news.blizzard.com/en-us/article/24244466/diablo-iv-patch-notes-2-5" rel="nofollow">Diablo IV Patch Notes 2.5.0 (2025년 12월 11일)</a></li>
+      <li>담금질 옵션 1개·직접 선택, 기본 옵션 4개: <a href="https://news.blizzard.com/en-us/article/24243142/sanctuary-ignites-with-itemization-systems-changes" rel="nofollow">Sanctuary Ignites with Itemization &amp; Systems Changes</a></li>
+      <li>시즌 16 변경 사항(명품화 변경 없음, 상급 담금질 레시피): <a href="https://news.blizzard.com/en-us/article/24316980/diablo-iv-patch-notes" rel="nofollow">Diablo IV Patch Notes 3.3.0 (2026년 12월 1일)</a>, <a href="https://news.blizzard.com/en-us/article/24316979/advance-the-war-against-death-in-season-of-tyraels-gambit" rel="nofollow">Season of Tyrael's Gambit</a></li>
+      <li>모든 자료 2026년 12월 1일 확인</li>
+    </ul>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    © 2026 틈새계산기 · Diablo는 Blizzard Entertainment의 상표입니다. 이 사이트는 Blizzard와 제휴하지 않은 비공식 도구입니다.
+  </div>
+</footer>
+
+<script src="d4.js"></script>
+</body>
+</html>

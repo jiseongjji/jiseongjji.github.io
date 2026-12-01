@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로블록스 UGC 아이템 수익 계산기 – 가격별 수수료(30~70%)·손익분기 (2026년 12월 기준)</title>
+<meta name="description" content="로블록스 아바타 아이템(UGC)을 팔면 몇 로벅스가 남을까? 가격 하한 대비 배수에 따라 30%에서 70%까지 오르는 판매 수익 비율, 게임 안 판매 수수료, 업로드비 회수 판매량을 계산합니다.">
+<link rel="canonical" href="https://jiseongjji.github.io/roblox/ugc/">
+<meta property="og:title" content="로블록스 UGC 아이템 수익 계산기">
+<meta property="og:description" content="가격 하한 대비 배수별 수익 비율(30~70%), 업로드비 손익분기, DevEx 현금 가치까지">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jiseongjji.github.io/roblox/ugc/">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../../">틈새<span>계산기</span></a>
+    <nav><a href="../../">전체 계산기</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumb"><a href="../../">홈</a> › <a href="../">로블록스</a> › UGC 아이템</div>
+    <h1>로블록스 UGC 아이템 수익 계산기</h1>
+    <p class="lead">아바타 아이템은 게임패스처럼 “무조건 70%”가 아닙니다. 가격을 하한선에 딱 맞추면 30%, 하한의 6배 이상으로 올려야 70%를 받아요. 가격을 정하기 전에 한 개 팔 때 실제로 남는 로벅스와 업로드비를 회수하려면 몇 개를 팔아야 하는지 확인해 보세요.</p>
+
+    <div class="card">
+      <div class="row">
+        <div class="field">
+          <label for="uFloor">이 아이템 종류의 가격 하한 (R$)</label>
+          <input id="uFloor" type="text" inputmode="numeric" value="100" autocomplete="off">
+          <div class="hint">크리에이터 대시보드의 가격 책정 페이지에서 확인 (기본값 100은 예시)</div>
+        </div>
+        <div class="field">
+          <label for="uPrice">판매 가격 (R$)</label>
+          <input id="uPrice" type="text" inputmode="numeric" value="250" autocomplete="off">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="uSales">예상 판매 개수</label>
+          <input id="uSales" type="text" inputmode="numeric" value="200" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="uIngame">그중 게임 안에서 팔린 비율 (%)</label>
+          <input id="uIngame" type="text" inputmode="numeric" value="0" autocomplete="off">
+          <div class="hint">아바타 상점이 있는 게임에서 팔린 몫</div>
+        </div>
+      </div>
+      <div class="field">
+        <label class="seg" style="display:flex"><span><input type="checkbox" id="uOwnGame"> 게임 안 판매는 모두 <strong>내 게임</strong>에서 일어났어요</span></label>
+        <div class="hint">게임 안에서 팔리면 게임 주인이 40%를 받습니다. 내 게임이라면 그 40%도 내 몫이에요.</div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="uUpload">업로드 비용</label>
+          <select id="uUpload">
+            <option value="80">일반 아이템 – 80 R$</option>
+            <option value="500">발광(emissive) 마스크 사용 – 500 R$</option>
+            <option value="200">배경 – 200 R$</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="uFx">원/달러 환율</label>
+          <input id="uFx" type="text" inputmode="decimal" value="1,326" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="result" id="uResult" aria-live="polite"></div>
+
+      <h3>가격을 바꾸면? (하한 대비 배수별)</h3>
+      <div class="table-scroll">
+        <table id="uTable">
+          <thead><tr><th>배수</th><th>가격</th><th>수익 비율</th><th>1개당 수익</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="source" style="margin-top:8px">마켓플레이스(아바타 상점) 판매 기준입니다. 게임 안 판매는 배수와 상관없이 30%입니다.</p>
+    </div>
+
+    <div class="note">가격 하한은 아이템 종류마다 다르고 수시로 바뀝니다. 로그인해야 볼 수 있어서 계산기에 고정해 두지 않았어요. 업로드하기 직전에 대시보드에서 확인한 값을 넣어 주세요.</div>
+
+    <h2>사용법</h2>
+    <p>먼저 <a href="https://create.roblox.com/dashboard/creations/pricing" rel="nofollow">크리에이터 대시보드의 가격 책정 페이지</a>에서 만들려는 아이템 종류(모자, 머리카락, 클래식 옷 등)의 가격 하한을 확인해 넣습니다. 그다음 판매 가격과 예상 판매량을 넣으면 실수령 로벅스와 그 현금 가치가 나옵니다.</p>
+    <p>아래 표에서 가격을 하한의 1배, 1.5배, 2배…로 올렸을 때 한 개당 수익이 어떻게 변하는지 비교할 수 있습니다. 가격이 두 배가 되면 한 개당 수익은 두 배보다 훨씬 많이 늘어나는 구간이 있어요. 비싸게 팔아도 판매량이 크게 줄지 않는 아이템이라면 그쪽이 유리합니다.</p>
+
+    <h2>계산 원리</h2>
+    <h3>마켓플레이스 판매: 가격이 높을수록 비율도 오른다</h3>
+    <p>로블록스는 아바타 아이템 가격이 “그 종류의 가격 하한의 몇 배인가”에 따라 크리에이터 몫을 정합니다. 공식 표는 다음과 같고, 표 사이 값은 직선으로 이어서(선형 보간) 계산합니다. 공식 문서도 1.15배면 약 33%라고 안내하는데, 이 방식과 일치합니다.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>하한 대비 배수</th><th>1</th><th>1.3</th><th>1.5</th><th>2</th><th>2.5</th><th>3</th><th>3.5</th><th>4</th><th>5</th><th>6 이상</th></tr></thead>
+        <tbody><tr><td>크리에이터 몫</td><td>30%</td><td>37%</td><td>41%</td><td>50%</td><td>57%</td><td>62%</td><td>65%</td><td>67%</td><td>69%</td><td>70%</td></tr></tbody>
+      </table>
+    </div>
+    <h3>게임 안 판매: 30% + 게임 주인 40%</h3>
+    <p>게임 안의 아바타 상점에서 팔리면 가격과 상관없이 크리에이터 30%, 그 게임의 주인 40%, 로블록스 30%로 나뉩니다. 이 경우에는 위의 배수 표가 적용되지 않아요. 자기 게임에서 자기 아이템을 팔면 30% + 40% = 70%를 받게 됩니다.</p>
+    <h3>손익분기</h3>
+    <p>업로드할 때마다 내는 업로드비(보통 80 R$)를 회수하려면 업로드비 ÷ 1개당 수익만큼 팔아야 합니다. 계산기는 소수점 아래 로벅스를 버려서 계산하므로 실제 정산과 1 R$ 정도 차이가 날 수 있습니다.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>게임패스는 70%인데 왜 아바타 아이템은 30%부터인가요?</summary>
+      <p>게임패스는 자기 게임 안에서 파는 상품이라 기본 70%입니다. 아바타 아이템은 로블록스 전체 마켓에서 팔리는 상품이라 기본 몫이 30%이고, 가격을 높게 매길수록 비율을 올려 주는 구조예요. 같은 로블록스 수익이라도 상품 종류에 따라 규칙이 완전히 다릅니다. 게임패스 쪽은 <a href="../#pass">로벅스 계산기의 게임패스 탭</a>에서 계산할 수 있어요.</p>
+    </details>
+    <details>
+      <summary>출판 선금(publishing advance)도 비용인가요?</summary>
+      <p>공식 문서는 출판 선금을 “환불되는 선불 요금”이라고 설명합니다. 아이템이 팔리면 로블록스 몫에서 조금씩 돌려받는 구조라서, 이 계산기에서는 비용으로 빼지 않았습니다. 다만 처음 올릴 때 계정에 그만큼 로벅스가 있어야 하니 준비는 해 두세요. 금액은 10~2,500 R$ 범위에서 아이템마다 다릅니다.</p>
+    </details>
+    <details>
+      <summary>아무나 UGC 아이템을 팔 수 있나요?</summary>
+      <p>공식 요구 사항에 따르면 아이템을 게시하고 계속 판매하려면 Roblox Plus 또는 Premium(1000/2200) 구독과 2단계 인증이 필요합니다. 업로드비 80~500 R$, 출판 선금 10~2,500 R$도 준비해야 해요.</p>
+    </details>
+    <details>
+      <summary>리미티드로 팔면 어떻게 나뉘나요?</summary>
+      <p>리미티드 첫 판매는 크리에이터 30%, 판매처(제휴) 40%, 로블록스 30%입니다. 이후 다른 사람이 되팔 때마다 원작자는 10%의 수수료를 받습니다. 리미티드는 판매량이 정해져 있어 이 계산기의 “예상 판매 개수” 대신 발행 수량을 넣고 게임 안 판매 비율 0%로 계산하면 첫 판매 수익을 대략 볼 수 있지만, 정확한 계산은 아닙니다.</p>
+    </details>
+    <details>
+      <summary>번 로벅스를 현금으로 바꾸면 얼마인가요?</summary>
+      <p>아이템 판매로 번 로벅스도 DevEx로 환전할 수 있고, 표준 비율은 1 R$당 0.0038달러입니다. 결과에 나오는 원화 금액은 이 비율과 입력한 환율로 계산한 값이에요. 최소 30,000 R$부터 신청할 수 있으니 자세한 조건은 <a href="../#devex">DevEx 수익 계산기</a>를 보세요.</p>
+    </details>
+
+    <h2>출처와 기준일</h2>
+    <ul class="source">
+      <li>수익 비율 표, 게임 안 판매 분배, 업로드비, 출판 선금, 리미티드 분배: <a href="https://create.roblox.com/docs/marketplace/marketplace-fees-and-commissions" rel="nofollow">Roblox Creator Hub – Marketplace fees and commissions</a> (2026년 12월 1일 확인)</li>
+      <li>판매 자격 요건: <a href="https://create.roblox.com/docs/marketplace/marketplace-policy" rel="nofollow">Roblox Creator Hub – Marketplace policy</a> (2026년 12월 1일 확인)</li>
+      <li>DevEx 표준 비율: <a href="https://create.roblox.com/docs/production/monetization/developer-exchange" rel="nofollow">Roblox Creator Hub – Developer Exchange</a> (2026년 12월 1일 확인)</li>
+      <li>환율 기본값: 2026년 12월 1일 서울 외환시장 원/달러 종가 1,326.1원</li>
+    </ul>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    © 2026 틈새계산기 · Roblox, Robux는 Roblox Corporation의 상표입니다. 이 사이트는 Roblox와 제휴하지 않은 비공식 도구입니다.
+  </div>
+</footer>
+
+<script src="ugc.js"></script>
+</body>
+</html>
