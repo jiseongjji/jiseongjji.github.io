@@ -13,6 +13,14 @@
   }
   function fmt(n, d) { return n.toLocaleString('ko-KR', { maximumFractionDigits: d || 0 }); }
 
+  // 가격 × 비율을 정수 로벅스로. 공식 예시(150→62, 250→142, 350→228)와 맞도록 0.5는 짝수 쪽으로 반올림
+  function earn(price, sharePct) {
+    var x = Math.round(price * sharePct * 1e6) / 1e8;
+    var f = Math.floor(x), diff = x - f;
+    if (Math.abs(diff - 0.5) < 1e-9) return f % 2 === 0 ? f : f + 1;
+    return Math.round(x);
+  }
+
   // 하한 대비 배수 → 크리에이터 몫(%), 표 사이는 선형 보간
   function shareFor(multiple) {
     if (multiple <= TIERS[0][0]) return TIERS[0][1];
@@ -41,9 +49,9 @@
 
     var multiple = price / floor;
     var mShare = shareFor(multiple);
-    var perMarket = Math.floor(price * mShare / 100);
+    var perMarket = earn(price, mShare);
     var igShare = INGAME_CREATOR + (own ? INGAME_OWNER : 0);
-    var perIngame = Math.floor(price * igShare);
+    var perIngame = earn(price, igShare * 100);
 
     var ingameSales = Math.round(sales * ingamePct / 100);
     var marketSales = sales - ingameSales;
@@ -64,7 +72,7 @@
     if (multiple < 6) {
       var next = TIERS.filter(function (t) { return t[0] > multiple; })[0];
       var nextPrice = Math.ceil(floor * next[0]);
-      html += '<li>가격을 ' + fmt(nextPrice) + ' R$(' + next[0] + '배)로 올리면 1개당 ' + fmt(Math.floor(nextPrice * next[1] / 100)) + ' R$</li>';
+      html += '<li>가격을 ' + fmt(nextPrice) + ' R$(' + next[0] + '배)로 올리면 1개당 ' + fmt(earn(nextPrice, shareFor(nextPrice / floor))) + ' R$</li>';
     }
     out.innerHTML = html + '</ul>';
   }
@@ -73,7 +81,7 @@
     var rows = TIERS.map(function (t) {
       var p = Math.ceil(floor * t[0]);
       var mine = price > 0 && Math.abs(price / floor - t[0]) < 0.005;
-      return '<tr' + (mine ? ' class="best"' : '') + '><td>' + t[0] + '배' + (t[0] === 6 ? ' 이상' : '') + '</td><td>' + fmt(p) + ' R$</td><td>' + t[1] + '%</td><td>' + fmt(Math.floor(p * t[1] / 100)) + ' R$</td></tr>';
+      return '<tr' + (mine ? ' class="best"' : '') + '><td>' + t[0] + '배' + (t[0] === 6 ? ' 이상' : '') + '</td><td>' + fmt(p) + ' R$</td><td>' + t[1] + '%</td><td>' + fmt(earn(p, t[1])) + ' R$</td></tr>';
     });
     $('uTable').querySelector('tbody').innerHTML = rows.join('');
   }

@@ -194,11 +194,14 @@
   ['dxStd', 'dxOld', 'dx18', 'dxGoal'].forEach(function (id) { $(id).addEventListener('input', calcDevex); });
 
   // ---------- 3. 게임패스 ----------
+  // 정수 연산으로 70%를 계산해 부동소수점 오차(700 × 0.7 = 489.99…)를 피한다
+  function passEarn(p) { return Math.floor(p * Math.round(CREATOR_SHARE * 100) / 100); }
+
   function calcPass() {
     var price = Math.floor(num($('passPrice').value));
     var count = Math.floor(num($('passCount').value));
     var rate = parseFloat(radio('passRate'));
-    var each = Math.floor(price * CREATOR_SHARE);
+    var each = passEarn(price);
     var fee = price - each;
     var total = each * count;
     var dollars = total * rate;
@@ -213,11 +216,11 @@
         (each > 0 ? '<li>DevEx 최소 30,000 R$까지: 약 ' + fmt(Math.ceil(DEVEX_MIN / each)) + '개 판매</li>' : '') + '</ul>';
     }
     var want = num($('passWant').value);
-    var needPrice = Math.ceil(want / CREATOR_SHARE);
-    while (Math.floor(needPrice * CREATOR_SHARE) < want) needPrice++;
+    var needPrice = Math.max(1, Math.floor(want * 100 / Math.round(CREATOR_SHARE * 100)) - 1);
+    while (passEarn(needPrice) < want) needPrice++;
     $('passWantResult').innerHTML = want > 0
       ? '<div class="sub">한 개당 ' + fmt(want) + ' R$를 받으려면</div><div class="big">' + fmt(needPrice) + ' R$ 이상</div>' +
-        '<div class="sub">이 가격이면 실수령 ' + fmt(Math.floor(needPrice * CREATOR_SHARE)) + ' R$</div>'
+        '<div class="sub">이 가격이면 실수령 ' + fmt(passEarn(needPrice)) + ' R$</div>'
       : '<span class="err">받고 싶은 로벅스를 입력해 주세요.</span>';
   }
   ['passPrice', 'passCount', 'passWant'].forEach(function (id) { $(id).addEventListener('input', calcPass); });
