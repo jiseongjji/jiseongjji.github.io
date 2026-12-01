@@ -152,4 +152,51 @@ details { border-bottom: 1px solid var(--line); padding: 12px 0; }
 details summary { font-weight: 700; cursor: pointer; }
 details p { margin: 8px 0 0; color: var(--text); }
 
+/* 관련 도구 */
+.related { margin-top: 40px; }
+.related ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.related a {
+  display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface); text-decoration: none; color: var(--text); font-size: 15px;
+}
+.related a:hover { border-color: var(--accent); }
+.related a span { display: block; font-size: 13px; color: var(--muted); }
+
+/* 테스트 */
+.quiz-progress { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 18px; }
+.quiz-progress div { height: 100%; background: var(--accent); width: 0; transition: width .25s; }
+.quiz-q { font-size: 20px; font-weight: 700; line-height: 1.45; margin: 0 0 16px; }
+.quiz-count { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.quiz-opts { display: grid; gap: 10px; }
+.btn, .quiz-opts button {
+  font: inherit; font-size: 16px; text-align: left; cursor: pointer;
+  padding: 14px 16px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text);
+}
+.quiz-opts button:hover { border-color: var(--accent); background: var(--accent-soft); }
+.btn-primary {
+  display: inline-block; text-align: center; font-weight: 700;
+  background: var(--accent); border-color: var(--accent); color: #fff; text-decoration: none;
+}
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.btn-row .btn { flex: 1 1 140px; text-align: center; }
+.result-emoji { font-size: 64px; line-height: 1; margin: 8px 0; }
+.result-name { font-size: 28px; font-weight: 800; margin: 4px 0; }
+.result-tag { color: var(--accent); font-weight: 700; }
+.promo {
+  margin-top: 20px; padding: 16px; border-radius: 12px;
+  border: 1px dashed var(--good); background: var(--surface);
+}
+.promo strong { color: var(--good); }
+.type-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; padding: 0; list-style: none; }
+.type-grid li { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--surface); font-size: 14px; }
+.type-grid b { display: block; font-size: 15px; }
+
+/* 글(가이드) */
+.article h2 { margin-top: 36px; }
+.article p, .article li { font-size: 16.5px; }
+.article .toc { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+.article .toc ol { margin: 6px 0 0; padding-left: 20px; }
+.article table td, .article table th { text-align: left; }
+
 .site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 13px; color: var(--muted); }
