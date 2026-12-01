@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>앱스토어 환불 기간 확인 – 아이폰 인앱 결제·구독 환불 방법과 7일 계산</title>
+<meta name="description" content="아이폰 앱스토어 인앱 결제, 게임 아이템, 구독 환불은 언제까지, 어디서 신청할까? 한국 약관의 7일 취소 기간과 구독 환불 마감, 무료 체험 해지 마감 시각을 계산하고 reportaproblem 신청 방법을 정리했습니다.">
+<link rel="canonical" href="https://jiseongjji.github.io/app-store-refund/">
+<meta property="og:title" content="앱스토어 환불 기간 확인 – 아이폰 결제·구독">
+<meta property="og:description" content="7일 취소 기간, 구독 환불 마감, 무료 체험 해지 시각까지 계산">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jiseongjji.github.io/app-store-refund/">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../">틈새<span>계산기</span></a>
+    <nav><a href="../">전체 목록</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumb"><a href="../">홈</a> › 게임</div>
+    <h1>앱스토어 환불 기간 확인</h1>
+    <p class="lead">아이폰에서 잘못 결제한 게임 아이템이나 해지를 깜빡한 구독, 환불할 수 있을까요? 애플은 구글처럼 “48시간” 같은 짧은 창을 두지 않는 대신, 한국 약관에 <strong>7일</strong>이라는 기준이 있습니다. 결제 종류와 날짜를 넣으면 기준일과 신청 방법을 알려 드려요.</p>
+
+    <div class="card">
+      <div class="field">
+        <label for="aType">무엇이 궁금한가요?</label>
+        <select id="aType">
+          <option value="iap">앱·게임 아이템 결제 환불</option>
+          <option value="sub">구독 결제 환불</option>
+          <option value="trial">무료 체험, 언제까지 해지해야 하나</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="aWhen" id="aWhenL">결제 일시</label>
+        <input id="aWhen" type="datetime-local">
+        <div class="hint" id="aHint">결제 확인 이메일(“Apple 영수증”)이나 설정 › 내 이름 › 미디어 및 구입 항목 › 구입 내역</div>
+      </div>
+      <div class="result" id="aResult" aria-live="polite"></div>
+    </div>
+
+    <h2>사용법</h2>
+    <p>결제 일시는 애플이 보내 주는 영수증 메일이나, 아이폰 <b>설정 › 내 이름 › 미디어 및 구입 항목 › 구입 내역 보기</b>에서 확인할 수 있어요. 무료 체험이라면 날짜 대신 <b>체험이 끝나는 일시</b>를 넣으세요. 설정 › 내 이름 › 구독에서 “무료 체험 종료일”이 보입니다.</p>
+    <h3>환불 신청하는 법</h3>
+    <ol>
+      <li>브라우저로 <a href="https://reportaproblem.apple.com/" rel="nofollow">reportaproblem.apple.com</a>에 Apple 계정으로 로그인합니다.</li>
+      <li>“문제 선택”에서 <b>환불 요청</b>을 고릅니다.</li>
+      <li>이유를 고르고 다음을 누른 뒤, 환불받을 앱·아이템·구독을 선택해 제출합니다.</li>
+      <li>결과는 보통 24~48시간 안에 업데이트됩니다. 승인된 뒤 결제 수단으로 돈이 들어오기까지는 시간이 더 걸릴 수 있어요.</li>
+    </ol>
+    <p>아직 “대기 중”인 결제는 환불 요청을 할 수 없으니, 결제가 확정된 뒤에 신청하세요.</p>
+
+    <h2>계산 원리 – 애플 한국 약관의 기준</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>상황</th><th>기준</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td>앱·인앱 구입 취소</td><td>구입 후 7일 이내 (디지털 콘텐츠는 제한될 수 있음)</td><td>약관: 전자상거래법에 따른 청약 철회</td></tr>
+          <tr><td>구독 환불</td><td>구독 구입 후 7일(역일) 이내, 이미 받은 콘텐츠는 일할 계산</td><td>약관 구독 조항</td></tr>
+          <tr><td>무료 체험 해지</td><td>체험 종료 최소 24시간 전</td><td>약관·구독 해지 안내</td></tr>
+          <tr><td>reportaproblem 환불 요청</td><td>공식 안내에 정해진 기한 없음</td><td>Apple 지원 문서</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>계산기는 결제 일시에 7일(무료 체험은 종료 일시에서 24시간 전)을 더하고 빼서 기준 시각을 구한 뒤 지금과 비교합니다. 7일이 지났다고 신청 자체가 막히는 것은 아니에요. reportaproblem에는 공식적으로 기한이 적혀 있지 않으니, 7일이 지났어도 사유가 있다면 신청은 해 볼 수 있습니다. 다만 약관상 보장되는 기간은 7일입니다.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>게임 아이템(보석, 코인)을 이미 썼는데 환불되나요?</summary>
+      <p>약관은 7일 안에 취소할 권리를 적고 있지만, “디지털 콘텐츠의 경우 전자상거래법에 따라 그 권리가 제한될 수 있다”고 함께 적고 있습니다. 이미 사용한 재화는 거절될 가능성이 큽니다. 승인 여부는 애플이 판단하니, 사용하지 않았다면 최대한 빨리 신청하는 게 좋아요.</p>
+    </details>
+    <details>
+      <summary>구독을 해지했는데 환불도 되나요?</summary>
+      <p>해지와 환불은 별개입니다. 해지는 다음 결제가 안 되게 막는 것이고, 이미 낸 돈은 따로 환불을 요청해야 해요. 한국 약관에서는 구독 구입 후 7일 이내에 환불을 요청할 수 있고, 이미 이용한 만큼은 일할 계산해서 뺀 금액이 돌아옵니다.</p>
+    </details>
+    <details>
+      <summary>아이가 결제했어요. 가족 공유라면요?</summary>
+      <p>가족 공유에서 가족 구성원이 산 것은 가족 대표의 결제 수단으로 청구됩니다. 가족 대표는 reportaproblem에서 Apple 계정 버튼을 눌러 “모두”를 고르면 가족의 구입 내역까지 보고 환불을 요청할 수 있어요. 앞으로는 “구입 요청” 기능을 켜 두면 만 19세 미만 구성원이 결제할 때 대표의 승인이 필요합니다.</p>
+    </details>
+    <details>
+      <summary>가족 구성원의 구독을 대신 해지할 수 있나요?</summary>
+      <p>아니요. 구독은 영수증에 나온 그 사람의 Apple 계정에서만 해지할 수 있습니다. 아이폰 설정 › 내 이름 › 구독에서 해지하거나, 웹의 Apple 계정 관리 페이지에서 해지하세요.</p>
+    </details>
+    <details>
+      <summary>구글 플레이랑 뭐가 다른가요?</summary>
+      <p>구글 플레이는 결제 후 48시간 안에는 구글에 직접 신청하고, 지나면 개발사에 문의하는 구조입니다. 애플은 reportaproblem 하나로 신청하고, 한국 약관의 7일이 기준이에요. 안드로이드 결제라면 <a href="../google-play-refund/">구글 플레이 환불 확인</a>을 쓰세요.</p>
+    </details>
+
+    <h2>출처와 기준일</h2>
+    <ul class="source">
+      <li><a href="https://support.apple.com/ko-kr/118223" rel="nofollow">Apple 지원 – Apple에서 구입한 앱 또는 콘텐츠에 대한 환불 요청하기</a> (문서 게시 2026-09-18, 2026-12-02 확인)</li>
+      <li><a href="https://www.apple.com/legal/internet-services/itunes/kr/terms.html" rel="nofollow">Apple 미디어 서비스 이용 약관 (대한민국)</a> (최종 업데이트 2026-09-14, 2026-12-02 확인)</li>
+      <li><a href="https://support.apple.com/ko-kr/118428" rel="nofollow">Apple 지원 – Apple 구독 취소하기</a> (2026-12-02 확인)</li>
+      <li>이 페이지는 공식 문구를 정리한 참고용이며, 환불 승인은 Apple이 결정합니다. 기프트카드·계정 잔액 환불 기준은 확인하지 못해 넣지 않았습니다.</li>
+    </ul>
+
+    <section class="related">
+      <h2>이것도 함께 보세요</h2>
+      <ul>
+        <li><a href="../google-play-refund/">구글 플레이 환불 가능 여부 확인<span>안드로이드라면: 48시간 계산기</span></a></li>
+        <li><a href="../steam-refund/">스팀 환불 가능 여부 확인<span>PC 게임이라면: 2시간·14일 조건</span></a></li>
+        <li><a href="../gacha/">뽑기 확률 계산기<span>결제하기 전에, 천장까지 얼마나 들지 먼저</span></a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    © 2026 틈새계산기 · App Store와 iPhone은 Apple Inc.의 상표이며, 이 사이트는 Apple과 관련이 없습니다.
+  </div>
+</footer>
+
+<script src="appstore.js?v=1"></script>
+</body>
+</html>
