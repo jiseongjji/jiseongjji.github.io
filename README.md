@@ -1,6 +1,6 @@
 # 틈새 계산기
 
-한국어 틈새 계산기 모음. GitHub Pages로 공개: https://najujjs.github.io/calc-tools/
+한국어 틈새 계산기 모음. GitHub Pages로 공개: https://jiseongjji.github.io/
 
 - 정적 사이트(HTML/CSS/JS), 빌드 도구 없음
 - 도구는 폴더 하나에 `index.html` 하나씩 (`roblox/` 등)

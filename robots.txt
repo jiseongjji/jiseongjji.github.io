@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://najujjs.github.io/calc-tools/sitemap.xml
+Sitemap: https://jiseongjji.github.io/sitemap.xml
