@@ -108,7 +108,7 @@ h3 { font-size: 17px; margin: 24px 0 8px; }
 .field { margin-bottom: 14px; }
 .field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
 .field .hint { font-size: 13px; color: var(--muted); margin-top: 4px; }
-input[type="text"], input[type="number"], input[type="date"], select {
+input[type="text"], input[type="number"], input[type="date"], input[type="datetime-local"], select {
   width: 100%; font: inherit; font-size: 17px;
   padding: 11px 12px; border-radius: 10px;
   border: 1px solid var(--line); background: var(--bg); color: var(--text);
