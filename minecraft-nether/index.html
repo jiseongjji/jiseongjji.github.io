@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마인크래프트 네더 좌표 계산기 – 오버월드↔네더 포털 좌표 변환</title>
+<meta name="description" content="오버월드 좌표를 넣으면 네더에 포털을 지을 좌표를, 네더 좌표를 넣으면 오버월드 좌표를 알려 줍니다. 음수 좌표 내림 처리, 자바·베드락 포털 연결 범위, 네더로 가면 얼마나 빨라지는지 거리 비교까지.">
+<link rel="canonical" href="https://jiseongjji.github.io/minecraft-nether/">
+<meta property="og:title" content="마인크래프트 네더 좌표 계산기">
+<meta property="og:description" content="오버월드↔네더 포털 좌표 변환과 이동 거리 비교">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jiseongjji.github.io/minecraft-nether/">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../">틈새<span>계산기</span></a>
+    <nav><a href="../">전체 목록</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumb"><a href="../">홈</a> › 게임</div>
+    <h1>마인크래프트 네더 좌표 계산기</h1>
+    <p class="lead">네더에서는 1블록을 걸으면 오버월드에서 8블록을 간 셈입니다. 그래서 먼 기지끼리 네더 통로로 이으면 이동이 8배 빨라지죠. 문제는 포털을 정확한 자리에 짓지 않으면 엉뚱한 포털로 연결된다는 것. 좌표만 넣으면 어디에 지어야 할지 알려 드립니다.</p>
+
+    <div class="card">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="conv">좌표 변환</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="dist">거리 비교</button>
+      </div>
+
+      <section class="panel" data-panel="conv">
+        <div class="field">
+          <label>어디 좌표를 넣을까요?</label>
+          <div class="seg">
+            <label><input type="radio" name="dir" value="o2n" checked> 오버월드 → 네더</label>
+            <label><input type="radio" name="dir" value="n2o"> 네더 → 오버월드</label>
+          </div>
+        </div>
+        <div class="row" style="grid-template-columns:1fr 1fr 1fr">
+          <div class="field"><label for="mX">X</label><input id="mX" type="text" inputmode="numeric" value="-1250" autocomplete="off"></div>
+          <div class="field"><label for="mY">Y</label><input id="mY" type="text" inputmode="numeric" value="64" autocomplete="off"></div>
+          <div class="field"><label for="mZ">Z</label><input id="mZ" type="text" inputmode="numeric" value="830" autocomplete="off"></div>
+        </div>
+        <div class="hint" style="font-size:13px;color:var(--muted);margin:-6px 0 10px">F3(자바) 또는 설정 › 좌표 표시(베드락)로 보이는 값을 넣으세요. 음수는 앞에 - 를 붙입니다.</div>
+        <div class="result" id="mResult" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" data-panel="dist" hidden>
+        <p class="sub" style="margin-top:0">오버월드의 두 지점(예: 집과 마을) 좌표를 넣으면, 걸어서 갈 때와 네더 통로로 갈 때 거리를 비교합니다.</p>
+        <div class="row">
+          <div class="field"><label for="dAx">출발 X</label><input id="dAx" type="text" inputmode="numeric" value="0" autocomplete="off"></div>
+          <div class="field"><label for="dAz">출발 Z</label><input id="dAz" type="text" inputmode="numeric" value="0" autocomplete="off"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="dBx">도착 X</label><input id="dBx" type="text" inputmode="numeric" value="2400" autocomplete="off"></div>
+          <div class="field"><label for="dBz">도착 Z</label><input id="dBz" type="text" inputmode="numeric" value="-1800" autocomplete="off"></div>
+        </div>
+        <div class="result" id="dResult" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <h2>사용법</h2>
+    <p><b>기지에서 네더로 통로를 낼 때</b>: 오버월드 포털(또는 지을 자리)의 좌표를 “오버월드 → 네더”로 넣으세요. 나온 네더 좌표에 포털을 직접 지으면, 두 포털이 서로 정확히 연결됩니다. 네더에서 포털을 저절로 생기게 두면 용암 바다 위나 벽 속처럼 엉뚱한 곳에 생길 수 있어서, 원하는 자리에 미리 짓는 편이 안전해요.</p>
+    <p><b>네더 길을 따라가다 출구를 낼 때</b>: 지금 네더 좌표를 “네더 → 오버월드”로 넣으면 그 포털이 오버월드 어디로 나오는지 알 수 있습니다. 바다 한가운데로 나오지 않는지 미리 확인하세요.</p>
+    <p>거리 비교 탭에서는 두 기지 사이를 네더로 이었을 때 실제로 걷는 거리가 얼마나 줄어드는지 볼 수 있어요.</p>
+
+    <h2>계산 원리</h2>
+    <p>네더는 X·Z 좌표가 오버월드의 1/8 크기로 축소된 차원입니다. 자바 에디션 데이터의 차원 설정을 보면 네더의 <code>coordinate_scale</code> 값이 8로 정해져 있어요. Y(높이)는 줄어들지 않습니다.</p>
+    <ul>
+      <li>오버월드 → 네더: 네더 X = ⌊오버월드 X ÷ 8⌋, 네더 Z = ⌊오버월드 Z ÷ 8⌋, Y는 그대로</li>
+      <li>네더 → 오버월드: 오버월드 X = 네더 X × 8, 오버월드 Z = 네더 Z × 8, Y는 그대로</li>
+    </ul>
+    <p>⌊ ⌋는 <b>내림</b>입니다. 양수는 소수점을 버리면 되지만, 음수는 더 작은 쪽으로 내려가요. 예를 들어 X = −1,250이면 −1,250 ÷ 8 = −156.25이고, 내림하면 −156이 아니라 <b>−157</b>입니다. 머릿속으로 계산하다 가장 많이 틀리는 부분이 이 음수 처리예요.</p>
+    <p>반대로 네더 한 블록은 오버월드의 8×8 칸에 해당합니다. 네더 X = −157은 오버월드 X = −1,256 ~ −1,249 범위 전체와 연결돼요.</p>
+    <h3>포털이 엉뚱한 곳과 연결되는 이유</h3>
+    <p>포털을 타면 게임은 변환한 좌표 근처에서 이미 있는 포털을 찾고, 그중 가장 가까운 것으로 보냅니다. 자바 에디션은 네더에서 반경 16블록, 오버월드에서 반경 128블록 안을 찾습니다(가로세로 정사각형 범위, 높이는 전체). 베드락 에디션은 두 차원 모두 반경 128블록이에요. 오버월드 쪽 범위가 넓기 때문에, 오버월드에 포털 두 개를 가깝게 지으면 네더에서 돌아올 때 엉뚱한 쪽으로 나오기 쉽습니다.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>계산한 좌표에 지었는데 다른 포털로 연결돼요.</summary>
+      <p>찾는 범위 안에 더 가까운 포털이 있으면 그쪽으로 갑니다. 높이(Y)도 거리에 포함되니, 네더 포털을 오버월드 포털과 비슷한 높이에 짓는 게 좋아요. 그래도 문제가 생기면 근처의 안 쓰는 포털을 부수세요. 특히 베드락은 네더에서도 반경 128블록을 찾기 때문에, 네더 포털끼리 가까우면 엇갈리기 쉽습니다.</p>
+    </details>
+    <details>
+      <summary>Y 좌표는 왜 안 바뀌나요?</summary>
+      <p>8배 축소는 가로(X, Z)에만 적용됩니다. 다만 네더는 Y 128 위가 기반암 천장이라, 오버월드 Y 200에 지은 포털은 네더에서 같은 높이로 갈 수 없어요. 자동으로 생기는 포털은 공간이 없으면 Y 70 ~ 118 사이에 작은 흑요석 발판과 함께 만들어집니다. 원하는 높이가 있다면 직접 지어 두세요.</p>
+    </details>
+    <details>
+      <summary>자바와 베드락이 계산이 다른가요?</summary>
+      <p>좌표 비율(8:1)과 변환 방법은 같습니다. 다른 것은 기존 포털을 찾는 범위예요. 자바는 네더 16블록·오버월드 128블록, 베드락은 둘 다 128블록입니다.</p>
+    </details>
+    <details>
+      <summary>엔드도 좌표가 줄어드나요?</summary>
+      <p>아니요. 엔드는 오버월드와 비율이 1:1이고, 엔드 포털은 정해진 장소로만 연결되기 때문에 이 계산이 필요 없습니다.</p>
+    </details>
+
+    <h2>출처와 기준일</h2>
+    <ul class="source">
+      <li>Minecraft Wiki – <a href="https://minecraft.wiki/w/Nether_portal" rel="nofollow">Nether portal</a> (좌표 변환·포털 탐색 범위·자동 생성 규칙), <a href="https://minecraft.wiki/w/Dimension_type" rel="nofollow">Dimension type</a> (네더 coordinate_scale 8.0) – 2026-12-02 확인</li>
+      <li>모장(Mojang)은 이 공식을 별도 문서로 공개하지 않아, 게임 데이터를 정리한 Minecraft Wiki를 기준으로 했습니다. 버전 업데이트로 탐색 범위가 바뀌면 갱신합니다.</li>
+    </ul>
+
+    <section class="related">
+      <h2>이것도 함께 보세요</h2>
+      <ul>
+        <li><a href="../gacha/">뽑기 확률 계산기<span>1% 아이템, 100번 뽑으면 정말 나올까?</span></a></li>
+        <li><a href="../steam-refund/">스팀 환불 가능 여부 확인<span>2시간·14일 조건, 내 게임은 아직 환불될까?</span></a></li>
+        <li><a href="../plant-test/">나와 닮은 식물 테스트<span>질문 10개로 알아보는 내 성격 식물</span></a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    © 2026 틈새계산기 · Minecraft는 Mojang의 상표이며, 이 사이트는 Mojang과 관련이 없습니다.
+  </div>
+</footer>
+
+<script src="nether.js?v=1"></script>
+</body>
+</html>
