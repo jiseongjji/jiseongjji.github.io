@@ -115,9 +115,6 @@
       ['곳곳에 진지를 깔고 길을 잇는다', { ivy: 2, monstera: 1 }]] }
   ];
 
-  var GAME_NAME = 'Help Me, Plants! Zombie Farm';
-  var GAME_URL = ''; // 게임 링크가 정해지면 여기에 넣는다
-
   function $(id) { return document.getElementById(id); }
   var answers = [];
 
@@ -173,9 +170,6 @@
     var p = PLANTS[key];
     var good = PLANTS[p.good], bad = PLANTS[p.bad];
     var shareUrl = location.origin + location.pathname + '?r=' + key;
-    var gameLine = GAME_URL
-      ? '<a class="btn btn-primary" href="' + GAME_URL + '" target="_blank" rel="noopener">로블록스에서 플레이하기</a>'
-      : '<div class="sub">로블록스에서 “' + GAME_NAME + '”을 검색해 보세요.</div>';
     $('result').innerHTML =
       '<div class="sub">' + (mine ? '나와 닮은 식물은' : '친구가 공유한 결과') + '</div>' +
       '<div class="result-emoji" aria-hidden="true">' + p.emoji + '</div>' +
@@ -192,9 +186,7 @@
         '<button class="btn btn-primary" id="shareBtn">결과 공유하기</button>' +
         '<button class="btn" id="retryBtn">' + (mine ? '다시 하기' : '나도 테스트하기') + '</button>' +
       '</div>' +
-      '<div class="sub" id="shareMsg" style="margin-top:8px"></div>' +
-      '<div class="promo"><strong>식물로 좀비를 막아라!</strong><br>' + p.name + ' 같은 식물들이 좀비 떼를 막아 내는 로블록스 타워 디펜스 게임 <b>' + GAME_NAME + '</b>도 즐겨 보세요.' +
-        '<div style="margin-top:10px">' + gameLine + '</div></div>';
+      '<div class="sub" id="shareMsg" style="margin-top:8px"></div>';
     show('result');
     $('bar').style.width = '100%';
 
