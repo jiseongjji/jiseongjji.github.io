@@ -56,7 +56,17 @@
     });
   });
   ['mX', 'mY', 'mZ'].forEach(function (id) { $(id).addEventListener('input', conv); });
-  document.querySelectorAll('input[name="dir"]').forEach(function (r) { r.addEventListener('change', conv); });
+  // 방향을 바꾸면 방금 계산한 좌표를 입력칸으로 옮겨 이어서 볼 수 있게 한다
+  document.querySelectorAll('input[name="dir"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      var x = int($('mX').value), z = int($('mZ').value);
+      if (!isNaN(x) && !isNaN(z)) {
+        if (r.value === 'n2o') { $('mX').value = Math.floor(x / 8); $('mZ').value = Math.floor(z / 8); }
+        else { $('mX').value = x * 8; $('mZ').value = z * 8; }
+      }
+      conv();
+    });
+  });
   ['dAx', 'dAz', 'dBx', 'dBz'].forEach(function (id) { $(id).addEventListener('input', dist); });
   conv(); dist();
 })();

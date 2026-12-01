@@ -89,7 +89,7 @@
     }
 
     var playMin = num($('sH').value) * 60 + num($('sM').value);
-    if (r.play && playMin >= 120) reasons.push('플레이 시간이 ' + hm(playMin) + '로 2시간을 넘었어요.');
+    if (r.play && playMin >= 120) reasons.push('플레이 시간이 ' + hm(playMin) + '이라 2시간을 넘었어요.');
     if (r.used && $('cUsed').checked) reasons.push('“' + r.used + '”에 체크했어요. 이 경우 환불 조건을 벗어납니다.');
     if (r.play && $('cVac').checked) reasons.push('VAC 밴을 받은 게임은 환불받을 권리가 사라집니다.');
     if ($('cNr').checked && $('cNrL').style.display !== 'none') reasons.push('상점에 “환불 불가”로 표시된 상품이에요.');
@@ -97,7 +97,7 @@
     var html;
     if (reasons.length) {
       html = '<div class="big">정책상 환불 대상 아님</div><ul>' + reasons.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
-        '<div class="sub" style="margin-top:8px">게임이 실행되지 않는 등 사정이 있다면 기준 밖이라도 신청은 해 볼 수 있어요. 스팀이 검토는 합니다.</div>';
+        '<div class="sub" style="margin-top:8px">실행이 안 되거나 결함이 있는 등 사정이 있다면 기준 밖이라도 신청은 해 볼 수 있어요. 스팀이 검토는 합니다.</div>';
     } else {
       html = '<div class="big" style="color:var(--good)">지금 환불 가능해요</div><ul>';
       if (deadline === 'open') html += '<li>마감: 출시 후 14일까지</li>';

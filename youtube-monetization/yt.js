@@ -64,12 +64,12 @@
     html += '<li>' + label + ' ' + fmt(total) + ' / ' + fmt(goal) + unit + bar(total / goal);
     if (dM === 0) html += '달성';
     else if (dM === Infinity) {
-      html += '<span class="err">지금 하루 ' + fmt(add, 1) + unit + '로는 ' + (long ? '12개월' : '90일') + ' 합계가 최대 ' + fmt(add * win) + unit + '에서 멈춥니다.</span> 하루 평균 <b>' + fmt(need, 2) + unit + ' 이상</b>이 필요해요.';
+      html += '<span class="err">지금 하루 ' + fmt(add, 1) + unit + (long ? '으로는 ' : '로는 ') + (long ? '12개월' : '90일') + ' 합계가 최대 ' + fmt(add * win) + unit + '에서 멈춥니다.</span> 하루 평균 <b>' + fmt(need, 2) + unit + ' 이상</b>이 필요해요.';
     } else html += '남은 ' + fmt(goal - total) + unit + ' · 약 ' + fmt(Math.ceil(dM)) + '일 (빠져나가는 양 반영)';
     html += '</li></ul>';
 
     if (dM !== Infinity && dM > 0) {
-      html += '<div class="sub" style="margin-top:8px">하루에 약 ' + fmt(total / win, long ? 1 : 0) + unit + '이 기간 밖으로 빠져나가고 ' + fmt(add, long ? 1 : 0) + unit + '이 새로 들어와요.</div>';
+      html += '<div class="sub" style="margin-top:8px">하루에 약 ' + fmt(total / win, long ? 1 : 0) + unit + (long ? '이' : '가') + ' 기간 밖으로 빠져나가고 ' + fmt(add, long ? 1 : 0) + unit + (long ? '이' : '가') + ' 새로 들어와요.</div>';
     }
     $('yResult').innerHTML = html;
   }
