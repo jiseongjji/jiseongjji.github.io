@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디아블로4 직업 추천 테스트 – 10문항으로 찾는 나에게 맞는 직업 (8개 직업)</title>
+<meta name="description" content="디아블로4 처음인데 무슨 직업 하지? 질문 10개에 답하면 야만용사, 드루이드, 강령술사, 도적, 원소술사, 혼령사, 성기사, 악마술사 중 나와 맞는 직업과 필요한 확장팩을 알려 드려요.">
+<link rel="canonical" href="https://jiseongjji.github.io/diablo4-class-test/">
+<meta property="og:title" content="디아블로4 직업 추천 테스트 ⚔️">
+<meta property="og:description" content="10문항으로 찾는 나에게 맞는 디아블로4 직업. 친구는 무슨 직업일까?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jiseongjji.github.io/diablo4-class-test/">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../">틈새<span>계산기</span></a>
+    <nav><a href="../">전체 목록</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumb"><a href="../">홈</a> › 테스트</div>
+
+    <div class="card" id="app">
+      <!-- 시작 화면 -->
+      <section id="start">
+        <div class="result-emoji" aria-hidden="true">⚔️</div>
+        <h1>디아블로4 직업 추천 테스트</h1>
+        <p class="lead" style="margin-bottom:16px">질문 10개, 1분이면 끝나요. 게임 지식은 필요 없어요. 끌리는 쪽을 고르면 8개 직업 중 나와 맞는 직업과 필요한 확장팩을 알려 드립니다.</p>
+        <button class="btn btn-primary" id="startBtn" style="width:100%">테스트 시작하기</button>
+      </section>
+
+      <!-- 질문 화면 -->
+      <section id="quiz" hidden>
+        <div class="quiz-progress"><div id="bar"></div></div>
+        <div class="quiz-count" id="qCount"></div>
+        <p class="quiz-q" id="qText"></p>
+        <div class="quiz-opts" id="qOpts"></div>
+        <div class="btn-row"><button class="btn" id="backBtn">← 이전 질문</button></div>
+      </section>
+
+      <!-- 결과 화면 -->
+      <section id="result" hidden aria-live="polite"></section>
+    </div>
+
+    <h2>디아블로4 직업 8개와 필요한 것</h2>
+    <p>직업은 테스트 결과로 마음이 가도 <strong>내가 가진 게임에서 고를 수 있는지</strong>가 먼저예요. 기본 게임 직업 다섯 개는 누구나 고를 수 있고, 나머지 셋은 확장팩이 있어야 합니다.</p>
+    <ul class="type-grid">
+      <li><b>🪓 야만용사</b>기본 게임 · 여러 무기를 바꿔 쓰는 근접 전사</li>
+      <li><b>🐻 드루이드</b>기본 게임 · 곰·늑대인간 변신과 자연 마법</li>
+      <li><b>💀 강령술사</b>기본 게임 · 언데드 하수인과 뼈·피·암흑</li>
+      <li><b>🗡️ 도적</b>기본 게임 · 활과 단검, 독과 그림자</li>
+      <li><b>🔥 원소술사</b>기본 게임 · 불·얼음·번개 원거리 마법</li>
+      <li><b>🌀 혼령사</b>증오의 그릇 · 긴 무기를 쓰는 날렵한 사냥꾼</li>
+      <li><b>🛡️ 성기사</b>증오의 군주 · 빛의 힘을 쓰는 신성한 전사</li>
+      <li><b>😈 악마술사</b>증오의 군주 · 악마와 지옥의 힘을 부리는 술사</li>
+    </ul>
+    <p>혼령사는 첫 번째 확장팩 증오의 그릇에서 추가됐는데, 블리자드 안내에 따르면 두 번째 확장팩 <strong>증오의 군주를 어느 에디션으로든 사면 증오의 그릇도 함께 해제</strong>됩니다. 그래서 지금 처음 확장팩을 산다면 증오의 군주 하나로 8개 직업을 모두 고를 수 있어요. 확장팩 구성과 처음 할 일은 <a href="../guide/diablo4-beginner/">디아블로4 왕초보 가이드</a>에 따로 정리해 두었습니다.</p>
+
+    <h2>이 테스트는 어떻게 만들었나요?</h2>
+    <p>각 직업의 특징은 블리자드 공식 사이트의 직업 소개 문구를 기준으로 잡았어요. 예를 들어 공식 소개에서 원소술사는 “번개, 얼음 쐐기, 불타는 운석”을 쓰는 직업이고, 혼령사는 “민첩성과 기동력”, 성기사는 “방어를 공격으로 바꾸는 거한” 같은 방향이 있다고 나옵니다. 질문의 각 답은 이런 특징과 맞닿은 직업 한두 개에 점수를 주고, 열 문항이 끝나면 점수가 가장 높은 직업이 결과로 나와요. 결과 화면에는 2순위 직업도 함께 보여 드립니다.</p>
+    <p>한쪽 직업만 자주 나오지 않도록, 가능한 응답 조합 1,048,576가지(4지선다 10문항)를 모두 계산해 확인했어요. 아무렇게나 골라도 각 직업이 대략 11~14% 확률로 나오도록 점수를 맞췄습니다.</p>
+    <p>이 테스트는 <strong>어떤 직업이 센지</strong>는 다루지 않아요. 직업 밸런스는 시즌마다 패치로 바뀌기 때문에, 오래 즐기려면 강함보다 손에 맞는 플레이 방식으로 고르는 게 낫다고 봤습니다.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>결과로 나온 직업이 확장팩 직업인데, 기본 게임만 있어요.</summary>
+      <p>결과 화면에 “기본 게임만 있다면” 항목으로 비슷한 방식의 기본 게임 직업을 함께 보여 드려요. 혼령사는 도적, 성기사는 야만용사, 악마술사는 강령술사를 추천합니다. 공식 분류가 아니라 이 사이트가 고른 것으로, 빠른 움직임(혼령사·도적), 앞에서 버티는 근접전(성기사·야만용사), 소환수를 부리는 방식(악마술사·강령술사)이 닮아서예요.</p>
+    </details>
+    <details>
+      <summary>직업은 나중에 바꿀 수 있나요?</summary>
+      <p>한 번 만든 캐릭터의 직업은 바꿀 수 없지만, 캐릭터를 여러 개 만들 수 있어요. 첫 캐릭터로 캠페인을 끝내면 다른 캐릭터는 캠페인을 건너뛸 수 있으니, 두 번째 직업을 시험해 보는 부담도 크지 않습니다. 자세한 내용은 <a href="../guide/diablo4-beginner/#campaign">왕초보 가이드의 캠페인 건너뛰기</a>를 참고하세요.</p>
+    </details>
+    <details>
+      <summary>결과가 마음에 안 들어요. 다시 할 수 있나요?</summary>
+      <p>결과 화면의 “다시 하기”를 누르면 처음부터 다시 할 수 있어요. 2순위로 나온 직업이 더 끌린다면 그쪽으로 시작해도 전혀 문제없습니다.</p>
+    </details>
+    <details>
+      <summary>답한 내용이 저장되나요?</summary>
+      <p>아니요. 모든 계산은 브라우저 안에서만 이루어지고 어디에도 저장되거나 전송되지 않습니다. 공유 링크에는 결과 직업 이름만 들어가요.</p>
+    </details>
+
+    <h2>출처와 기준일</h2>
+    <ul>
+      <li>기본 게임 다섯 직업과 혼령사 소개: <a href="https://diablo4.blizzard.com/ko-kr/" rel="nofollow">디아블로 IV 공식 사이트</a></li>
+      <li>혼령사 소개, 증오의 군주 구매 시 증오의 그릇 해제: <a href="https://diablo4.blizzard.com/ko-kr/vessel-of-hatred" rel="nofollow">증오의 그릇 공식 페이지</a></li>
+      <li>성기사·악마술사 소개와 네 가지 방향: <a href="https://diablo4.blizzard.com/ko-kr/lord-of-hatred" rel="nofollow">증오의 군주 공식 페이지</a></li>
+      <li>16시즌 기준 직업 8개: <a href="https://news.blizzard.com/ko-kr/article/24316980/" rel="nofollow">디아블로 IV 패치 노트 3.3.0 (2026년 12월 1일)</a></li>
+      <li>모든 자료 2026년 12월 3일 확인. 결과 문구의 직업 설명은 공식 소개를 요약한 것이고, 성향 연결과 “기본 게임만 있다면” 추천은 이 사이트의 판단입니다.</li>
+    </ul>
+
+    <section class="related">
+      <h2>이것도 함께 보세요</h2>
+      <ul>
+        <li><a href="../guide/diablo4-beginner/">디아블로4 왕초보 가이드<span>확장팩, 시즌 vs 영원, 레벨 70과 고행까지</span></a></li>
+        <li><a href="../diablo4/">디아블로4 명품화 계산기<span>품질 25까지 몇 번? 캡스톤 확률까지</span></a></li>
+        <li><a href="../plant-test/">나와 닮은 식물 테스트<span>10문항으로 알아보는 내 성격 식물</span></a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    © 2026 틈새계산기 · 재미로 즐기는 테스트입니다. Diablo는 Blizzard Entertainment의 상표이며, 이 사이트는 Blizzard와 제휴하지 않은 비공식 페이지입니다.
+  </div>
+</footer>
+
+<script src="class.js?v=1"></script>
+</body>
+</html>
