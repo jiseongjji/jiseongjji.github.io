@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>식성 프로필 테스트 – 음식 질문 10개로 보는 내 입맛 지도</title>
+<meta name="description" content="고수, 홍어, 순대 내장, 떡볶이 맵기… 음식 질문 10개로 쓴맛·매운맛·발효 풍미 선호도와 내장·해산물·버섯·식감 혐오도를 막대 그래프와 입맛 지도로 보여 드려요. 모험가 입맛? 초딩 입맛? 친구와 비교해 보세요.">
+<link rel="canonical" href="https://jiseongjji.github.io/taste-test/">
+<meta property="og:title" content="식성 프로필 테스트 🍽️">
+<meta property="og:description" content="음식 질문 10개로 그리는 내 입맛 지도. 친구랑 막대 그래프 비교해 보자!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jiseongjji.github.io/taste-test/">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  :root { --tp-like: #4f7fd1; --tp-dis: #d0705c; --tp-off: #e3e6ec; --tp-hl: #e8effe; }
+  @media (prefers-color-scheme: dark) {
+    :root { --tp-like: #6f97d6; --tp-dis: #c8806f; --tp-off: #2c3340; --tp-hl: #1f2633; }
+  }
+  .tp-box { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+  .tp-box hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0 14px; }
+  .tp-title { font-weight: 700; margin-bottom: 10px; }
+  .tp-row { margin: 0 0 12px; }
+  .tp-head { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; margin-bottom: 5px; }
+  .tp-head small { color: var(--muted); font-size: 12px; }
+  .tp-head b { font-weight: 500; color: var(--muted); white-space: nowrap; }
+  .tp-cells { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .tp-cells span { height: 8px; border-radius: 4px; background: var(--tp-off); }
+  .tp-like .tp-cells span.on { background: var(--tp-like); }
+  .tp-dis .tp-cells span.on { background: var(--tp-dis); }
+  .tq { width: 100%; max-width: 420px; display: block; margin: 0 auto 8px; }
+  .tq-hl { fill: var(--tp-hl); }
+  .tq-dash { stroke: var(--muted); stroke-dasharray: 4 4; opacity: .6; }
+  .tq-axis { fill: none; stroke: var(--text); stroke-width: 2; }
+  .tq-t { fill: var(--text); font-size: 13px; text-anchor: middle; }
+  .tq-s { fill: var(--muted); font-size: 12px; }
+  .tq-a { fill: var(--muted); font-size: 12px; text-anchor: middle; }
+  .tq-dot { fill: var(--tp-like); }
+  .tq-halo { fill: var(--tp-like); opacity: .25; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../">틈새<span>계산기</span></a>
+    <nav><a href="../">전체 목록</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumb"><a href="../">홈</a> › 테스트</div>
+
+    <div class="card" id="app">
+      <section id="start">
+        <div class="result-emoji" aria-hidden="true">🍽️</div>
+        <h1>식성 프로필 테스트</h1>
+        <p class="lead" style="margin-bottom:16px">떡볶이 맵기, 쌀국수 위 고수, 순대에 딸려 나온 내장… 음식 질문 10개에 답하면 내가 좋아하는 맛과 피하는 맛을 막대 그래프로, 내 입맛이 어디쯤인지 지도로 그려 드려요.</p>
+        <button class="btn btn-primary" id="startBtn" style="width:100%">테스트 시작하기</button>
+      </section>
+
+      <section id="quiz" hidden>
+        <div class="quiz-progress"><div id="bar"></div></div>
+        <div class="quiz-count" id="qCount"></div>
+        <p class="quiz-q" id="qText"></p>
+        <div class="quiz-opts" id="qOpts"></div>
+        <div class="btn-row"><button class="btn" id="backBtn">← 이전 질문</button></div>
+      </section>
+
+      <section id="result" hidden aria-live="polite"></section>
+    </div>
+
+    <h2>입맛 유형 4가지</h2>
+    <ul class="type-grid">
+      <li><b>🧭 모험가 입맛</b>폭넓게 즐기고, 못 먹는 것도 거의 없음</li>
+      <li><b>🎯 확실한 취향파</b>폭넓게 즐기지만, 못 먹는 건 딱 정해져 있음</li>
+      <li><b>🍚 순한 맛 지킴이</b>익숙하고 순한 맛이 좋고, 크게 가리진 않음</li>
+      <li><b>🔍 깐깐한 입맛</b>좋아하는 맛은 좁고, 싫은 건 확실함</li>
+    </ul>
+
+    <h2>결과 그래프 읽는 법</h2>
+    <p><strong>항목별 프로필</strong>은 두 묶음이에요. 위쪽 “감각적 선호도”는 쓴맛, 매운맛, 신맛, 향 강한 채소, 발효·숙성 풍미, 기름진 맛을 얼마나 <em>즐기는지</em>, 아래쪽 “감각적 혐오도”는 내장, 날 해산물, 버섯 향, 물컹한 식감을 얼마나 <em>피하는지</em> 다섯 칸으로 보여 줍니다. 칸이 많이 찬 막대일수록 그 쪽으로 강하다는 뜻이에요.</p>
+    <p><strong>입맛 지도</strong>의 가로축은 선호도 여섯 항목을 더한 값입니다. 평균이 “보통” 이상이면 오른쪽(폭넓은 수용)에 놓여요. 세로축은 혐오도 중 <em>가장 강한 두 가지</em>를 봐요. “높음” 이상으로 피하는 게 두 종류 이상이면 위쪽(강한 혐오)입니다. 전체 평균이 아니라 가장 강한 두 가지를 보는 이유는, 거의 다 잘 먹어도 “굴이랑 버섯만은 절대 안 돼” 하는 사람이 많기 때문이에요.</p>
+
+    <h2>이 테스트는 어떻게 만들었나요?</h2>
+    <p>질문 하나가 항목 하나를 잽니다. 예를 들어 “물냉면에 식초는?”은 신맛, “잡채 속 표고버섯”은 버섯 향 질문이에요. 다섯 개 답은 순한 반응부터 강한 반응까지 순서대로 놓았고, 고른 답의 위치가 그대로 막대 칸 수가 됩니다. 그래서 같은 답을 고르면 언제나 같은 결과가 나와요.</p>
+    <p>네 유형이 한쪽으로 쏠리지 않는지도 확인했습니다. 아무렇게나 고른다고 가정하면 모험가 입맛 26%, 확실한 취향파 29%, 순한 맛 지킴이 21%, 깐깐한 입맛 23% 정도로 나뉘어요.</p>
+    <p>재미로 하는 테스트이고 의학적인 미각 검사나 알레르기 검사가 아닙니다. 음식을 못 먹는 이유가 알레르기나 소화 문제라면 이 결과와 상관없이 그대로 피하는 게 맞아요.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>“순한 맛 지킴이”가 나왔어요. 초딩 입맛이란 뜻인가요?</summary>
+      <p>흔히 그렇게 부르지만 나쁜 뜻은 아니에요. 아주 맵거나 쓰거나 향이 센 맛보다 익숙한 맛을 좋아하는 것뿐이고, 못 먹는 음식은 적은 편이라 오히려 어디서든 잘 먹는 유형입니다. 막대 그래프를 보면 그중에서도 어떤 맛에는 열려 있는지 알 수 있어요.</p>
+    </details>
+    <details>
+      <summary>친구와 결과를 비교하려면요?</summary>
+      <p>“결과 공유하기”로 링크를 보내면 친구에게도 내 막대 그래프와 입맛 지도가 그대로 보여요. 친구가 아래에서 테스트를 하면 두 그래프를 나란히 놓고 비교할 수 있습니다. 같이 밥 먹을 메뉴 정할 때 꽤 쓸모 있어요.</p>
+    </details>
+    <details>
+      <summary>결과가 매번 바뀌어요.</summary>
+      <p>점수 계산 방식은 고정이라, 바뀐다면 답이 달라진 거예요. 고수처럼 “먹을 순 있는데 좋진 않은” 음식은 그날 기분에 따라 답이 갈리기 쉽습니다. 한 칸 차이로 유형 경계를 넘나든다면 지도에서 점이 가운데 선 근처에 있을 거예요.</p>
+    </details>
+    <details>
+      <summary>답한 내용이 저장되나요?</summary>
+      <p>아니요. 모든 계산은 브라우저 안에서만 이루어지고 어디에도 저장되거나 전송되지 않습니다. 공유 링크에는 답의 번호(0~4 숫자 10개)만 들어가요.</p>
+    </details>
+
+    <section class="related">
+      <h2>이것도 해 보세요</h2>
+      <ul>
+        <li><a href="../plant-test/">나와 닮은 식물 테스트<span>10문항으로 알아보는 내 성격 식물</span></a></li>
+        <li><a href="../diablo4-class-test/">디아블로4 직업 추천 테스트<span>일상 질문 10개로 보는 내 성향과 직업</span></a></li>
+        <li><a href="../gacha/">뽑기 확률 계산기<span>몇 번 뽑아야 나올까? 천장까지</span></a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    © 2026 틈새계산기 · 재미로 즐기는 테스트입니다. 의학적 미각·알레르기 검사가 아닙니다.
+  </div>
+</footer>
+
+<script src="taste.js?v=1"></script>
+</body>
+</html>
