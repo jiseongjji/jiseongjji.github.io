@@ -134,7 +134,10 @@
     var cx = X0 + p.x * (X1 - X0), cy = Y1 - p.y * (Y1 - Y0);
     var mx = (X0 + X1) / 2, my = (Y0 + Y1) / 2;
     var q = { picky: [X0, Y0], selective: [mx, Y0], mild: [X0, my], adventurer: [mx, my] }[p.type];
-    function lbl(x, y, a, b) {
+    // 점이 있는 칸은 글자를 점 반대쪽(위/아래)으로 옮겨 겹치지 않게
+    function lbl(key, x, top, a, b) {
+      var y = top + 40;
+      if (key === p.type) y = cy < top + 60 ? top + 85 : top + 28;
       return '<text x="' + x + '" y="' + y + '" class="tq-t">' + a + '</text><text x="' + x + '" y="' + (y + 17) + '" class="tq-t">' + b + '</text>';
     }
     return '<svg class="tq" viewBox="0 0 320 300" role="img" aria-label="입맛 사분면 그래프: ' + TYPES[p.type].name + ' 영역에 위치">' +
@@ -142,10 +145,10 @@
       '<line x1="' + mx + '" y1="' + Y0 + '" x2="' + mx + '" y2="' + Y1 + '" class="tq-dash"/>' +
       '<line x1="' + X0 + '" y1="' + my + '" x2="' + X1 + '" y2="' + my + '" class="tq-dash"/>' +
       '<polyline points="' + X0 + ',' + Y0 + ' ' + X0 + ',' + Y1 + ' ' + X1 + ',' + Y1 + '" class="tq-axis"/>' +
-      lbl((X0 + mx) / 2, 50, '제한적 수용', '강한 편식') +
-      lbl((mx + X1) / 2, 50, '폭넓은 수용', '선택적 혐오') +
-      lbl((X0 + mx) / 2, 170, '순하고 익숙한', '음식 선호') +
-      lbl((mx + X1) / 2, 170, '폭넓은 수용', '낮은 혐오') +
+      lbl('picky', (X0 + mx) / 2, Y0, '제한적 수용', '강한 편식') +
+      lbl('selective', (mx + X1) / 2, Y0, '폭넓은 수용', '선택적 혐오') +
+      lbl('mild', (X0 + mx) / 2, my, '순하고 익숙한', '음식 선호') +
+      lbl('adventurer', (mx + X1) / 2, my, '폭넓은 수용', '낮은 혐오') +
       '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="15" class="tq-halo"/>' +
       '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="7" class="tq-dot"/>' +
       '<text x="' + X0 + '" y="268" class="tq-s" text-anchor="start">낮음</text>' +
