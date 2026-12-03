@@ -198,13 +198,16 @@
     var c = CLASSES[key];
     var shareUrl = location.origin + location.pathname + '?r=' + key;
     var extra = '';
-    if (ALT[key]) {
+    var second = '';
+    if (secondKey && CLASSES[secondKey]) {
+      var sc = CLASSES[secondKey];
+      second = '<li>2순위: <strong>' + sc.emoji + ' ' + sc.name + '</strong> (' + sc.type + ')' +
+        (ALT[key] === secondKey ? ' – 기본 게임만 있다면 이 직업부터 시작해 보세요.' : '') + '</li>';
+    }
+    if (ALT[key] && ALT[key] !== secondKey) {
       var alt = CLASSES[ALT[key]];
       extra = '<li>기본 게임만 있다면: <strong>' + alt.emoji + ' ' + alt.name + '</strong> – ' + alt.tag + '</li>';
     }
-    var second = secondKey && CLASSES[secondKey]
-      ? '<li>2순위: <strong>' + CLASSES[secondKey].emoji + ' ' + CLASSES[secondKey].name + '</strong> (' + CLASSES[secondKey].type + ')</li>'
-      : '';
     $('result').innerHTML =
       '<div class="sub">' + (mine ? '나는' : '친구는') + ' <strong>' + c.type + '</strong>, 어울리는 디아블로4 직업은</div>' +
       '<div class="result-emoji" aria-hidden="true">' + c.emoji + '</div>' +
