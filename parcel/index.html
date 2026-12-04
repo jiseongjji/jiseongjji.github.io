@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>택배 박스 크기 계산기 – 세 변 합·무게로 우체국 택배비, EMS 부피중량</title>
+<meta name="description" content="상자의 가로·세로·높이와 무게를 넣으면 세 변의 합으로 우체국 소포 요금 단계(창구 등기·일반·방문접수)를 바로 알려 드려요. 크기 때문에 비싸졌는지, 몇 cm 줄이면 싸지는지, EMS 부피중량(÷6000)까지 계산합니다.">
+<link rel="canonical" href="https://jiseongjji.github.io/parcel/">
+<meta property="og:title" content="택배 박스 크기 계산기 📦">
+<meta property="og:description" content="세 변 합과 무게로 우체국 택배비 단계 확인. 몇 cm 줄이면 싸질까?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jiseongjji.github.io/parcel/">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../">틈새<span>계산기</span></a>
+    <nav><a href="../">전체 목록</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumb"><a href="../">홈</a> › 생활 계산기</div>
+    <h1>택배 박스 크기 계산기</h1>
+    <p class="lead">줄자로 잰 상자 크기와 무게만 넣으면, 우체국에 가기 전에 택배비가 얼마인지, 상자를 줄이면 얼마나 아낄 수 있는지 알려 드려요.</p>
+
+    <div class="card">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="domestic">국내 우체국 소포</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="ems">해외 EMS 부피중량</button>
+      </div>
+
+      <section class="panel" data-panel="domestic">
+        <div class="row" style="grid-template-columns:1fr 1fr 1fr">
+          <div class="field"><label for="pL">가로 (cm)</label><input id="pL" type="text" inputmode="decimal" value="50" autocomplete="off"></div>
+          <div class="field"><label for="pW">세로 (cm)</label><input id="pW" type="text" inputmode="decimal" value="40" autocomplete="off"></div>
+          <div class="field"><label for="pH">높이 (cm)</label><input id="pH" type="text" inputmode="decimal" value="30" autocomplete="off"></div>
+        </div>
+        <div class="field">
+          <label for="pKg">무게 (kg)</label>
+          <input id="pKg" type="text" inputmode="decimal" value="2" autocomplete="off">
+          <div class="hint">상자까지 포함한 무게예요. 체중계에 상자를 들고 올라간 뒤 내 몸무게를 빼면 대략 잴 수 있어요.</div>
+        </div>
+        <div class="field">
+          <label style="font-weight:400"><input type="checkbox" id="pJeju"> 제주에서 육지로 보내요</label>
+        </div>
+        <div class="result" id="pResult" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" data-panel="ems" hidden>
+        <div class="row" style="grid-template-columns:1fr 1fr 1fr">
+          <div class="field"><label for="eL">가로 (cm)</label><input id="eL" type="text" inputmode="decimal" value="60" autocomplete="off"></div>
+          <div class="field"><label for="eW">세로 (cm)</label><input id="eW" type="text" inputmode="decimal" value="40" autocomplete="off"></div>
+          <div class="field"><label for="eH">높이 (cm)</label><input id="eH" type="text" inputmode="decimal" value="50" autocomplete="off"></div>
+        </div>
+        <div class="field">
+          <label for="eKg">실제 무게 (kg)</label>
+          <input id="eKg" type="text" inputmode="decimal" value="8" autocomplete="off">
+        </div>
+        <div class="result" id="eResult" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <h2>사용법</h2>
+    <ol>
+      <li>상자의 가로, 세로, 높이를 줄자로 재서 cm로 넣어요. 테이프나 손잡이처럼 튀어나온 부분까지 포함해 가장 바깥쪽을 재는 게 안전해요.</li>
+      <li>상자까지 포함한 무게를 kg로 넣어요. 500g이면 0.5처럼 소수로 쓰면 됩니다.</li>
+      <li>국내 택배는 첫 번째 탭에서 창구 등기소포, 창구 일반소포, 방문접수 요금을 한 번에 비교해요. 해외로 보낸다면 두 번째 탭에서 EMS 부피중량을 확인하세요.</li>
+    </ol>
+
+    <h2>우체국 택배비는 이렇게 정해져요</h2>
+    <p>우체국 소포는 <strong>크기(가로+세로+높이)</strong>와 <strong>무게</strong>를 따로 보고, 둘 중 더 높은 단계의 요금을 받습니다. 그래서 가벼운 물건이라도 큰 상자에 담으면 크기 단계 때문에 요금이 올라가요.</p>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th style="text-align:left">세 변의 합</th><th>무게</th><th>창구 등기</th><th>창구 일반</th></tr></thead>
+      <tbody>
+        <tr><td style="text-align:left">80cm 이하</td><td>3kg 이하</td><td>4,000원</td><td>2,700원</td></tr>
+        <tr><td style="text-align:left" rowspan="2">80~100cm</td><td>3~5kg</td><td>4,500원</td><td>3,200원</td></tr>
+        <tr><td>5~7kg</td><td>5,000원</td><td>3,700원</td></tr>
+        <tr><td style="text-align:left" rowspan="4">100~120cm</td><td>7~10kg</td><td>6,000원</td><td>4,700원</td></tr>
+        <tr><td>10~15kg</td><td>7,000원</td><td>5,700원</td></tr>
+        <tr><td>15~20kg</td><td>8,000원</td><td>6,700원</td></tr>
+        <tr><td>20~25kg</td><td>11,000원</td><td>9,700원</td></tr>
+        <tr><td style="text-align:left">120~160cm</td><td>25~30kg</td><td>13,000원</td><td>11,700원</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="source">구간은 “초과~이하”예요. 예를 들어 80~100cm는 80cm 초과 100cm 이하입니다. 등기소포는 익일배달, 일반소포는 D+3일 배달이에요.</p>
+    <p><strong>예시 1.</strong> 50×40×30cm 상자에 2kg 옷을 담으면 세 변의 합은 120cm예요. 무게만 보면 첫 칸(3kg 이하, 4,000원)이지만, 크기가 100~120cm 칸에 들어가서 둘 중 높은 단계인 <strong>6,000원</strong>(창구 등기)이 됩니다. 높이를 10cm 줄여 세 변의 합을 100cm로 맞추면 크기 단계가 80~100cm로 내려가 4,500원, 1,500원을 아낄 수 있어요.</p>
+    <p><strong>예시 2.</strong> 40×30×25cm(합 95cm) 상자가 4kg이면 크기도 무게도 80~100cm · 3~5kg 칸이라 4,500원이에요.</p>
+    <p><strong>방문접수</strong>는 우체국 직원이 집으로 가지러 오는 대신 단계가 네 개로 크고 요금이 더 높아요. 5kg·80cm 이하 5,000원, 10kg·100cm 이하 8,000원, 20kg·120cm 이하 10,000원, 30kg·160cm 이하 14,000원입니다.</p>
+
+    <h2>보낼 수 있는 크기와 무게</h2>
+    <ul>
+      <li>무게는 최대 30kg</li>
+      <li>세 변의 합은 최소 35cm, 최대 160cm</li>
+      <li>한 변의 길이는 최대 100cm</li>
+    </ul>
+    <p>세 변의 합이 35cm보다 작은 아주 작은 물건은 소포 상자 대신 다른 우편 서비스로 보내야 해요. 30kg을 넘으면 상자를 나눠야 하는데, 20kg을 넘는 소포를 각 10kg이 넘는 두 상자로 나눠 같은 시각에 같은 사람에게 보내면 나누기 전 요금에서 3,000원을 깎아 줍니다(예: 30kg 13,000원 → 17kg+13kg 합계 10,000원).</p>
+
+    <h2>EMS 부피중량이란?</h2>
+    <p>해외로 보내는 EMS와 국제소포는 상자가 차지하는 공간도 무게처럼 칩니다. <strong>가로×세로×높이(cm)÷6,000</strong>으로 부피중량을 구해, 실제 무게와 비교해서 더 무거운 쪽으로 요금을 매겨요. 60×40×50cm 상자라면 120,000÷6,000 = 20kg이라, 안에 든 물건이 8kg이어도 20kg 요금을 내야 합니다. 해외로 보낼 때는 빈 공간이 적은 상자를 고르는 게 국내보다 훨씬 중요해요.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>편의점 택배나 다른 택배사도 이 요금인가요?</summary>
+      <p>아니요. 이 계산기의 요금은 <strong>우체국 창구·방문접수 소포</strong> 기준이에요. CJ대한통운, 한진, 롯데 같은 택배사와 편의점 택배는 요금표가 따로 있어요. 다만 “세 변의 합과 무게 중 큰 쪽으로 단계를 정한다”는 방식은 비슷한 곳이 많아서, 상자를 줄이면 싸진다는 원리는 대부분 똑같이 통해요.</p>
+    </details>
+    <details>
+      <summary>등기소포와 일반소포는 뭐가 다른가요?</summary>
+      <p>등기소포는 다음 날 배달되고 접수부터 배달까지 기록이 남아서 분실되면 손해배상을 받을 수 있어요. 일반소포는 1,300원 정도 싸지만 D+3일 배달이고 기록이 남지 않아 분실돼도 배상이 안 됩니다. 중고 거래처럼 분쟁이 생길 수 있는 물건은 등기로 보내는 게 안전해요.</p>
+    </details>
+    <details>
+      <summary>할인받는 방법은 없나요?</summary>
+      <p>우체국 안내에 따르면 인터넷우체국 간편사전접수로 주소를 미리 입력하고 창구에서 접수하면 등기소포 요금이 3% 이상 감액돼요(한 번에 보내는 개수가 많을수록 더 큼). 방문접수도 모바일로 접수 정보를 넣고 미리 결제하면 개당 500원이 감액됩니다. 20kg 넘는 소포를 나눠 보내는 분할접수 감액(3,000원)과는 같이 받을 수 있어요.</p>
+    </details>
+    <details>
+      <summary>제주는 요금이 다른가요?</summary>
+      <p>제주에서 육지로 보내면서 다음 날 배달(익일배달)을 원하면 요금이 2,500원 더 높아요. 제주와 육지 사이 D+2일 배달은 일반 요금과 같아요. 계산기에서 “제주에서 육지로 보내요”를 체크하면 두 요금을 함께 보여 드려요. 도서 지역은 배달 기간이 더 걸릴 수 있어요.</p>
+    </details>
+
+    <h2>출처와 기준일</h2>
+    <ul class="source">
+      <li>국내 소포 요금, 크기·무게 제한, 분할접수 감액: <a href="https://parcel.epost.go.kr/parcel/use_guide/charge_1.jsp" rel="nofollow">인터넷우체국 소포 요금안내</a></li>
+      <li>EMS 부피중량 공식(÷6,000)과 큰 값 적용 원칙: <a href="https://ems.epost.go.kr/front.EmsDeliveryDelivery02.postal" rel="nofollow">인터넷우체국 EMS 요금표</a>, <a href="https://ems.epost.go.kr/front.EmsDeliveryDelivery01.postal" rel="nofollow">배달소요일/요금조회</a></li>
+      <li>모든 자료 2026년 12월 4일 확인. 요금은 부가가치세 포함이며, 실제 접수 시 우체국 측정값이 기준이에요. 요금이 바뀌면 이 페이지도 2주마다 점검해 고칩니다.</li>
+    </ul>
+
+    <section class="related">
+      <h2>이것도 함께 보세요</h2>
+      <ul>
+        <li><a href="../steam-refund/">스팀 환불 가능 여부 확인<span>14일·2시간 기준, 지금 환불될까?</span></a></li>
+        <li><a href="../google-play-refund/">구글 플레이 환불 확인<span>48시간 안이면? 앱·구독 환불 기준</span></a></li>
+        <li><a href="../app-store-refund/">앱스토어 환불 기간 확인<span>청약 철회 7일, 구독 환불까지</span></a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    © 2026 틈새계산기 · 우체국 공식 요금표를 바탕으로 한 참고용 계산기이며, 우정사업본부와 관련 없는 비공식 페이지입니다.
+  </div>
+</footer>
+
+<script src="parcel.js?v=1"></script>
+</body>
+</html>
