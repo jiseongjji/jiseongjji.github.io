@@ -81,8 +81,11 @@
   }
   function won(n) { return n.toLocaleString('ko-KR') + '원'; }
   function range(t, i) {
-    var prev = i > 0 ? t[i - 1] : null;
-    return '세 변 합 ' + t[i].size + 'cm · ' + (prev ? prev.kg + '~' : '') + t[i].kg + 'kg 이하 칸';
+    // t: 'size' 또는 'kg', i: 단계 번호 → "80~100cm", "3kg 이하" 같은 구간 이름
+    var key = t, unit = t === 'size' ? 'cm' : 'kg';
+    var cur = COUNTER[i][key], prev = null;
+    for (var j = i - 1; j >= 0; j--) if (COUNTER[j][key] < cur) { prev = COUNTER[j][key]; break; }
+    return prev === null ? cur + unit + ' 이하' : prev + '~' + cur + unit;
   }
 
   function calcParcel() {
@@ -101,7 +104,8 @@
       return;
     }
     var c = r.counter, p = r.pickup;
-    var html = '<div class="sub">세 변의 합 ' + r.sum + 'cm · ' + kg + 'kg → ' + range(COUNTER, r.tier) + '</div>' +
+    var s = sizeTier(COUNTER, r.sum), k = kgTier(COUNTER, kg);
+    var html = '<div class="sub">세 변의 합 ' + r.sum + 'cm(' + range('size', s) + ' 구간) · 무게 ' + kg + 'kg(' + range('kg', k) + ' 구간)</div>' +
       '<div class="big">창구 등기소포 ' + won(jeju ? c.jeju : c.reg) + '</div>' +
       '<table style="margin-top:10px"><thead><tr><th style="text-align:left">접수 방식</th><th>요금</th></tr></thead><tbody>' +
       '<tr><td style="text-align:left">창구 등기소포 ' + (jeju ? '(제주→육지 익일)' : '(익일배달)') + '</td><td>' + won(jeju ? c.jeju : c.reg) + '</td></tr>' +
@@ -110,11 +114,13 @@
       '<tr><td style="text-align:left">방문접수 ' + (jeju ? '(제주→육지 익일)' : '(익일배달)') + '</td><td>' + won(jeju ? p.jeju : p.fee) + '</td></tr>' +
       '</tbody></table><ul>';
     html += r.bySize
-      ? '<li><strong>무게보다 상자 크기 때문에</strong> 요금 단계가 정해졌어요.</li>'
-      : '<li>무게 기준으로 요금 단계가 정해졌어요' + (r.sum <= COUNTER[r.tier].size ? '. 상자 크기는 여유가 있어요.' : '.') + '</li>';
+      ? '<li><strong>무게보다 상자 크기 때문에</strong> 요금 단계가 올라갔어요. 크기와 무게 중 높은 단계 요금을 받아요.</li>'
+      : (s === k
+        ? '<li>크기와 무게가 같은 단계라 그 단계 요금이 그대로 적용돼요.</li>'
+        : '<li>무게 기준으로 요금 단계가 정해졌어요. 상자 크기는 여유가 있어서 줄여도 요금은 같아요.</li>');
     if (r.shrink) {
       html += '<li>세 변의 합을 <strong>' + r.shrink.to + 'cm 이하</strong>로 줄이면(지금보다 ' + (Math.round((r.sum - r.shrink.to) * 10) / 10) + 'cm) 창구 등기소포가 ' +
-        won(r.shrink.reg) + '로 내려가요. 더 작은 상자에 담거나 높이를 잘라 보세요.</li>';
+        won(r.shrink.reg) + '으로 내려가요. 더 작은 상자에 담거나 높이를 잘라 보세요.</li>';
     }
     if (r.split) {
       html += '<li>20kg을 넘는 소포는 상자 두 개(각 10kg 초과)로 나눠 같은 시각·같은 사람에게 보내면 분할 전 요금에서 ' + won(SPLIT_DISCOUNT) + ' 감액돼요.</li>';
