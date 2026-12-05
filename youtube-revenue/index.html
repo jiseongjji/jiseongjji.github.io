@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유튜브 예상 수익 계산기 – 조회수·RPM으로 월 수익 시뮬레이션 (쇼츠 포함)</title>
+<meta name="description" content="유튜브 조회수와 RPM(1,000회 조회당 수익)으로 월·연 예상 수익을 계산합니다. 롱폼과 쇼츠를 따로 계산하고, RPM이 달라지면 수익이 어떻게 변하는지, 목표 수익에 필요한 조회수, CPM에서 RPM 추정까지 YouTube 공식 정의 기준으로 안내합니다.">
+<link rel="canonical" href="https://jiseongjji.github.io/youtube-revenue/">
+<meta property="og:title" content="유튜브 예상 수익 계산기 – 조회수 × RPM">
+<meta property="og:description" content="롱폼·쇼츠 월 수익, RPM 변화, 목표 수익에 필요한 조회수까지">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jiseongjji.github.io/youtube-revenue/">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../">틈새<span>계산기</span></a>
+    <nav><a href="../">전체 목록</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumb"><a href="../">홈</a> › 크리에이터</div>
+    <h1>유튜브 예상 수익 계산기</h1>
+    <p class="lead">“조회수 10만이면 얼마 벌어요?”에는 정해진 답이 없습니다. 채널마다, 영상 주제마다, 시청자 나라마다 <b>1,000회 조회당 수익(RPM)</b>이 크게 다르기 때문이에요. YouTube도 RPM 평균을 공개하지 않습니다. 그래서 이 계산기는 숫자를 지어내지 않고, <b>내 채널의 RPM을 직접 넣으면</b> 월·연 수익을 계산하고 RPM이 변할 때의 차이까지 보여 줍니다. 내 RPM은 YouTube 스튜디오 분석에서 볼 수 있어요.</p>
+
+    <div class="card">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="calc">수익 계산</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="cpm">CPM에서 RPM 추정</button>
+      </div>
+
+      <section class="panel" data-panel="calc">
+        <div class="row">
+          <div class="field">
+            <label for="lViews">롱폼 월 조회수</label>
+            <input id="lViews" type="text" inputmode="numeric" value="200,000" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="lRpm">롱폼 RPM (원)</label>
+            <input id="lRpm" type="text" inputmode="numeric" value="1,500" autocomplete="off">
+            <div class="hint">예시 값이에요. 내 채널의 값으로 바꿔 주세요.</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="sViews">쇼츠 월 유효 조회수</label>
+            <input id="sViews" type="text" inputmode="numeric" value="3,000,000" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="sRpm">쇼츠 RPM (원)</label>
+            <input id="sRpm" type="text" inputmode="decimal" value="50" autocomplete="off">
+            <div class="hint">예시 값이에요. 쇼츠 분석 화면의 RPM을 넣으세요.</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="goal">목표 월 수익 (원, 선택)</label>
+            <input id="goal" type="text" inputmode="numeric" value="1,000,000" autocomplete="off">
+            <div class="hint">비우면 목표 계산은 건너뜁니다.</div>
+          </div>
+        </div>
+        <div class="result" id="rMain" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" data-panel="cpm" hidden>
+        <div class="row">
+          <div class="field">
+            <label for="cCpm">CPM (원, 광고 1,000회 노출당 광고주 지불액)</label>
+            <input id="cCpm" type="text" inputmode="numeric" value="3,000" autocomplete="off">
+            <div class="hint">분석의 “노출당비용(CPM)” 값</div>
+          </div>
+          <div class="field">
+            <label for="cImp">조회 1회당 광고 노출 수</label>
+            <input id="cImp" type="text" inputmode="decimal" value="0.4" autocomplete="off">
+            <div class="hint">광고 노출 수 ÷ 조회수. 공식 예시는 2,000 ÷ 5,000 = 0.4</div>
+          </div>
+        </div>
+        <div class="result" id="rCpm" aria-live="polite"></div>
+        <p><button type="button" id="useRpm" class="btn" hidden>이 RPM을 수익 계산에 넣기</button></p>
+      </section>
+    </div>
+
+    <h2>사용법</h2>
+    <p>YouTube 스튜디오 › 분석 › 수익 탭에서 기간을 “지난 28일” 등으로 두면 <b>RPM</b>과 <b>조회수</b>가 나옵니다. 롱폼과 쇼츠의 RPM은 많이 달라서 따로 확인하세요. 월 조회수는 지난 28일 값으로 넣어도 되고, 앞으로의 목표 조회수를 넣어 시뮬레이션해도 됩니다.</p>
+    <p>아래 표는 RPM이 절반이 되거나 2배가 되면 수익이 어떻게 달라지는지 보여 줍니다. 시즌(광고 단가가 오르는 연말, 내려가는 연초 등)이나 영상 주제가 바뀌어도 RPM은 변하니, 한 가지 값에 기대지 않고 범위로 보는 게 안전해요.</p>
+    <p>CPM만 알고 RPM을 모를 때는 “CPM에서 RPM 추정” 탭을 쓰세요. 단, 광고 수익만 본 단순한 추정이라 참고용입니다.</p>
+
+    <h2>계산 원리</h2>
+    <h3>RPM과 CPM은 뭐가 다른가요?</h3>
+    <p>YouTube 고객센터 정의로, <b>CPM</b>은 광고 1,000회 노출당 광고주가 낸 금액이고 YouTube 수익 배분을 <b>떼기 전</b> 값입니다. <b>RPM</b>은 조회 1,000회당 크리에이터가 실제 번 수익으로, 수익 배분을 <b>뗀 뒤</b> 값이며 멤버십·YouTube Premium·슈퍼챗 같은 수익도 포함하고, 광고가 붙지 않은 조회까지 분모에 넣습니다. 그래서 RPM은 보통 CPM보다 낮아요.</p>
+    <p>공식 도움말의 예시: 조회수 5,000회에서 광고가 1번 붙은 조회 1,000회와 2번 붙은 조회 500회가 있으면 광고 노출은 2,000회입니다. 광고주가 7달러를 썼다면 CPM은 7 ÷ 2,000 × 1,000 = <b>3.5달러</b>입니다. (같은 7달러를 광고가 붙은 재생 1,500회로 나눈 “재생 기반 CPM”은 약 4.67달러.)</p>
+    <h3>월 수익 계산식</h3>
+    <p><b>월 수익 = 롱폼 조회수 ÷ 1,000 × 롱폼 RPM + 쇼츠 조회수 ÷ 1,000 × 쇼츠 RPM</b>. 예를 들어 롱폼 20만 회, RPM 1,500원이면 200 × 1,500 = 30만 원이고, 쇼츠 300만 회, RPM 50원이면 3,000 × 50 = 15만 원이라 합계 45만 원입니다. RPM은 이미 YouTube 몫을 뗀 값이므로 여기서 다시 45%를 빼면 안 돼요.</p>
+    <h3>CPM → RPM 추정</h3>
+    <p>광고 수익만 본다면 <b>RPM ≈ CPM × 조회 1회당 광고 노출 수 × 0.55</b>입니다. 공식 문서에 광고 순수익의 55%가 크리에이터 몫으로 적혀 있어서 0.55를 썼어요. 위 공식 예시처럼 조회 1회당 광고 노출이 0.4회이고 CPM이 3,000원이면 3,000 × 0.4 × 0.55 = 660원입니다.</p>
+    <h3>쇼츠는 계산이 다릅니다</h3>
+    <p>쇼츠는 광고 수익을 한 달 단위로 모은 뒤 각 나라의 유효 조회수 비중대로 크리에이터에게 배정하고, 그 배정액의 <b>45%</b>를 받습니다. 쓴 음악이 있으면 그 조회의 수익은 곡 수에 따라 풀과 음악 저작권 몫으로 나뉘어요(1곡이면 절반, 2곡이면 3분의 1만 풀로). 공식 예시: 쇼츠 광고 수익이 10만 달러이고 그중 20%가 음악 1곡을 쓴 쇼츠라면 풀은 9만 달러이고, 유효 조회수가 전체의 1%인 크리에이터는 900달러를 배정받아 45%인 405달러를 받습니다. 이 구조 때문에 쇼츠 RPM이 훨씬 낮게 나오는 거예요. 계산기에는 분석에 표시되는 쇼츠 RPM을 그대로 넣으면 됩니다.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>한국 유튜버의 평균 RPM은 얼마인가요?</summary>
+      <p>YouTube는 평균 RPM을 공개하지 않고, 블로그마다 말하는 숫자가 제각각이라 이 사이트는 평균값을 적지 않았습니다. 주제, 시청자 나라, 시즌, 영상 길이에 따라 크게 달라지므로 내 분석 화면의 RPM을 쓰는 게 가장 정확합니다. 아직 수익 창출 전이라 RPM이 없다면 위 표처럼 낮음·보통·높음 세 가지로 넣어 범위를 보세요.</p>
+    </details>
+    <details>
+      <summary>계산된 금액을 그대로 받나요?</summary>
+      <p>아닙니다. 계산 결과는 세금 전 추정치입니다. YouTube 도움말에 따르면 수익 창출을 하는 모든 크리에이터는 거주 국가와 관계없이 미국 세금 정보를 제출해야 하고, 제출하지 않으면 미국 시청자 수익에서 최고 세율로 원천징수될 수 있습니다. 거주 국가에서 내는 세금은 도움말이 세무 전문가나 해당 세무 당국에 문의하라고 안내해요. 이 사이트는 세금 계산을 하지 않습니다.</p>
+    </details>
+    <details>
+      <summary>수익은 언제 입금되나요?</summary>
+      <p>공식 도움말 기준으로, 전월 확정 수익이 매월 7~12일에 잔액에 반영됩니다. 잔액이 지급 기준액에 도달하고 지급 보류가 없으면 21~26일에 지급돼요. 지급 기준액은 지역마다 다르며, 이 사이트에서는 금액을 확인하지 못해 적지 않았습니다. 스튜디오·애드센스의 안내를 확인하세요.</p>
+    </details>
+    <details>
+      <summary>스튜디오에 보이는 예상 수익과 실제 지급액이 다른 이유는?</summary>
+      <p>공식 도움말에 따르면 월별 예상 수익은 무효 트래픽, Content ID 클레임과 분쟁, 일부 광고 캠페인 유형에 따라 조정됩니다. 조정은 수익이 발생하고 약 1주일 뒤, 그리고 다음 달 중순에 두 번 이뤄져요.</p>
+    </details>
+    <details>
+      <summary>수익 창출 조건은 어떻게 확인하나요?</summary>
+      <p>구독자 1,000명과 시청 시간(또는 쇼츠 조회수) 조건은 <a href="../youtube-monetization/">유튜브 수익창출 조건 계산기</a>에서 언제 달성할지 계산해 볼 수 있어요.</p>
+    </details>
+
+    <h2>출처와 기준일</h2>
+    <ul class="source">
+      <li>수익 배분(보기 페이지 광고 순수익의 55%, 쇼츠 배정액의 45%), 지급 일정, 세금 안내: <a href="https://support.google.com/youtube/answer/72902?hl=ko" rel="nofollow">YouTube 파트너 수입 개요</a></li>
+      <li>RPM·CPM·재생 기반 CPM 정의와 예시, 예상 수익 조정: <a href="https://support.google.com/youtube/answer/9314357?hl=ko" rel="nofollow">광고 수익 분석 이해하기</a></li>
+      <li>쇼츠 수익 풀, 음악 사용에 따른 분배, 45%와 예시: <a href="https://support.google.com/youtube/answer/12504220?hl=ko" rel="nofollow">YouTube Shorts 수익 창출 정책</a></li>
+      <li>모든 자료 2026년 12월 5일 확인. 기본 입력값(조회수·RPM·CPM)은 예시일 뿐 실제 평균이 아닙니다. 쇼츠 수익 조건과 일부 광고 수익은 2027년 2월 1일 변경이 예고돼 있으니 공식 안내를 확인하세요.</li>
+    </ul>
+
+    <section class="related">
+      <h2>이것도 함께 보세요</h2>
+      <ul>
+        <li><a href="../youtube-monetization/">유튜브 수익창출 조건 계산기<span>구독자 1,000명·4,000시간 언제 달성할까</span></a></li>
+        <li><a href="../guide/roblox-monetization/">로블록스 게임 수익화 가이드<span>게임패스·구독·DevEx까지</span></a></li>
+        <li><a href="../roblox/">로벅스 계산기<span>로벅스↔원화, DevEx 수익</span></a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    © 2026 틈새계산기 · YouTube는 Google LLC의 상표입니다. 이 사이트는 Google·YouTube와 제휴하지 않은 비공식 계산기입니다. 결과는 추정치이며 세금·수익을 보장하지 않습니다.
+  </div>
+</footer>
+<script src="yr.js?v=1"></script>
+</body>
+</html>
