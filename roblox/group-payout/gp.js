@@ -100,7 +100,7 @@
       (total > 0 ? ' (' + fmt(paidSum / total * 100, 1) + '%)' : '') + '가 나가고, 나머지가 그룹 잔액으로 들어가요.</div>';
     html += '<ul>';
     html += '<li>1단계 게임별 분할: ' + fmt(earn) + 'R$ × ' + fmt(sg, 2) + '% = ' + fmt(earn - rest1) + 'R$ 지급, <b>' + fmt(rest1) + 'R$</b> 남음</li>';
-    html += '<li>2단계 그룹 분할: (' + fmt(rest1) + (other ? ' + 그 밖의 수익 ' + fmt(other) : '') + ') = ' + fmt(pool) + 'R$ × ' + fmt(sp, 2) + '% = ' + fmt(pool - rest2) + 'R$ 지급</li>';
+    html += '<li>2단계 그룹 분할: ' + (other ? '(' + fmt(rest1) + ' + 그 밖의 수익 ' + fmt(other) + ') = ' : '') + fmt(pool) + 'R$ × ' + fmt(sp, 2) + '% = ' + fmt(pool - rest2) + 'R$ 지급</li>';
     html += '<li>그룹 잔액: ' + fmt(pool) + 'R$ × ' + fmt(100 - sp, 2) + '% = <b>' + fmt(rest2) + 'R$</b></li>';
     html += '</ul>';
     html += '<div class="table-scroll" style="margin-top:12px"><table><thead><tr><th>팀원</th><th>게임별</th><th>그룹</th><th>합계 R$</th><th>게임 수익 대비</th><th>DevEx</th></tr></thead><tbody>' + trs + '</tbody></table></div>';
