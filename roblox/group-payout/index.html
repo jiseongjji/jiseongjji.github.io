@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로블록스 그룹 수익 배분 계산기 – 정기 지급 비율(게임·그룹) 나누기</title>
+<meta name="description" content="로블록스 그룹(커뮤니티) 게임 수익을 팀원끼리 비율로 나누면 각자 몇 로벅스를 받는지 계산합니다. 게임별 분할 → 그룹 분할 → 그룹 잔액으로 넘어가는 공식 순서 그대로, 그룹에 남는 로벅스와 DevEx 환산액까지 보여 줍니다.">
+<link rel="canonical" href="https://jiseongjji.github.io/roblox/group-payout/">
+<meta property="og:title" content="로블록스 그룹 수익 배분 계산기">
+<meta property="og:description" content="게임별 분할과 그룹 분할 비율로 팀원마다 받는 로벅스, 그룹에 남는 로벅스를 계산">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jiseongjji.github.io/roblox/group-payout/">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../../">틈새<span>계산기</span></a>
+    <nav><a href="../../">전체 목록</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumb"><a href="../../">홈</a> › <a href="../">로블록스</a> › 그룹 수익 배분</div>
+    <h1>로블록스 그룹 수익 배분 계산기</h1>
+    <p class="lead">친구와 그룹(커뮤니티)을 만들어 게임을 같이 운영하면 “스크립터 40%, 빌더 30%, 나머지는 그룹 통장” 같은 약속을 정기 지급(Recurring payouts) 비율로 걸어 둘 수 있습니다. 그런데 로블록스는 비율을 <b>두 단계</b>로 적용해서, 게임별 비율 뒤에 남은 몫에 그룹 전체 비율이 한 번 더 붙습니다. 비율을 넣으면 사람마다 실제로 몇 로벅스를 받고 그룹에 얼마가 남는지 그 순서대로 계산해 드려요.</p>
+
+    <div class="card">
+      <div class="row">
+        <div class="field">
+          <label for="gameEarn">게임이 번 로벅스</label>
+          <input id="gameEarn" type="text" inputmode="numeric" value="1,000" autocomplete="off">
+          <div class="hint">게임별 분할을 건 게임의 수익 (한 달, 한 주 등 원하는 기간)</div>
+        </div>
+        <div class="field">
+          <label for="otherEarn">그 밖의 그룹 수익 (선택)</label>
+          <input id="otherEarn" type="text" inputmode="numeric" value="0" autocomplete="off">
+          <div class="hint">게임별 분할이 없는 다른 게임, 그룹 옷 판매 등. 그룹 분할에만 들어가요.</div>
+        </div>
+      </div>
+
+      <div class="split-head" aria-hidden="true">
+        <span>팀원</span><span>게임별 %</span><span>그룹 %</span><span></span>
+      </div>
+      <div id="rows"></div>
+      <div class="split-sum" id="sums"></div>
+      <div class="btn-row" style="margin-top:4px">
+        <button type="button" class="btn" id="addRow">+ 팀원 추가</button>
+        <button type="button" class="btn" id="equal">게임별 %를 똑같이 나누기</button>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <div class="field">
+          <label for="keep">똑같이 나눌 때 그룹에 남길 몫 (%)</label>
+          <input id="keep" type="text" inputmode="decimal" value="20" autocomplete="off">
+          <div class="hint">‘똑같이 나누기’를 누르면 100에서 이 값을 뺀 뒤 인원수로 나눠 채워요.</div>
+        </div>
+      </div>
+
+      <div class="result" id="result" aria-live="polite"></div>
+    </div>
+
+    <h2>사용법</h2>
+    <p>처음에 들어 있는 값은 로블록스 공식 문서의 예시 그대로입니다. 게임 Laser Maze가 1,000로벅스를 벌고, 세 사람의 게임별 비율이 40%·30%·10%, 그룹 비율이 20%·20%·10%인 경우예요. 이 값을 지우고 우리 팀 이름과 비율로 바꾸면 됩니다.</p>
+    <p><b>게임별 %</b>는 크리에이터 대시보드의 지급(Payouts) 화면에서 특정 게임에 건 비율, <b>그룹 %</b>는 그룹 전체에 건 비율입니다. 둘 중 하나만 쓰고 있다면 안 쓰는 칸은 0으로 두세요. 팀원 줄은 ‘+ 팀원 추가’로 늘리고 × 버튼으로 지웁니다.</p>
+    <p>비율을 정하기 전에 미리 돌려 보는 용도로도 좋습니다. 예를 들어 “게임 수익이 한 달 5만 로벅스라면 빌더 25%는 얼마지?” 같은 걸 입력해 보고, DevEx 최소 기준(30,000 Earned Robux)에 몇 달이면 닿는지도 결과에서 볼 수 있어요.</p>
+
+    <h2>계산 원리</h2>
+    <h3>두 단계로 나뉩니다</h3>
+    <p>공식 문서에 따르면 정기 지급은 그룹 전체와 게임별로 걸 수 있고, 각 팀원에게 비율만큼 먼저 나눈 뒤 <b>남은 몫이 그룹 잔액으로</b> 들어갑니다. 게임별 비율이 걸린 게임이라면 순서는 이렇습니다.</p>
+    <ol>
+      <li><b>게임별 분할</b>: 팀원 각자 = 게임 수익 × 게임별 %</li>
+      <li><b>그룹 분할</b>: 1단계에서 남은 로벅스(+ 그 밖의 그룹 수익)를 다시 그룹 %로 나눔</li>
+      <li><b>그룹 잔액</b>: 2단계에서도 남은 로벅스가 그룹에 쌓임</li>
+    </ol>
+    <h3>공식 예시로 따라가 보기</h3>
+    <p>게임 수익 1,000로벅스에서 게임별 40%·30%·10%를 나누면 400·300·100로벅스, 남은 200로벅스(20%)가 그룹 분할로 넘어갑니다. 200로벅스에 그룹 20%·20%·10%를 적용하면 40·40·20로벅스를 더 받고, 그래도 남은 100로벅스(그룹 분할의 50%)가 그룹 잔액이 됩니다. 결국 세 사람은 <b>440·340·120로벅스</b>, 그룹은 100로벅스예요.</p>
+    <p>여기서 많이 헷갈리는 점: 그룹 20%는 게임 수익 1,000의 20%(200)가 아니라 <b>남은 200의 20%(40)</b>입니다. 그래서 게임별 비율을 높게 잡을수록 그룹 비율로 받는 몫은 작아져요. 계산기 결과의 ‘게임 수익 대비 실제 몫’ 칸이 이 차이를 보여 줍니다(첫 번째 사람은 40% + 4% = 44%).</p>
+    <h3>DevEx 환산</h3>
+    <p>받은 로벅스를 DevEx 표준 비율(Earned Robux 1개당 0.0038달러)로 바꾸면 얼마인지 함께 보여 줍니다. 440로벅스라면 440 × 0.0038 = 1.672달러예요. 실제 환전은 30,000 Earned Robux 이상부터 가능하고, 다른 비율이 적용되는 로벅스는 <a href="../">로벅스 계산기</a>의 DevEx 탭에서 나눠 계산하세요.</p>
+    <p class="note">공식 문서에는 소수점 이하 로벅스를 어떻게 처리하는지 나와 있지 않습니다. 계산기는 소수 첫째 자리까지 그대로 보여 주니, 실제 지급액은 1로벅스 안팎으로 다를 수 있어요.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>그룹에서 받은 로벅스도 DevEx로 현금화할 수 있나요?</summary>
+      <p>공식 DevEx 문서는 그룹 지급이 <b>진짜 수익으로 이뤄진 그룹 자금</b>일 때 Earned Robux로 친다고 설명합니다. 로블록스가 모든 수익과 그룹 자금의 유효성을 확인하고, 이용약관이나 커뮤니티 규칙을 어긴 그룹에서 받은 자금은 Earned Robux 잔액에 넣지 않아요. 반대로 그냥 개인끼리 주고받은 로벅스(Robux 전송으로 받은 것)는 Earned Robux가 아닙니다.</p>
+    </details>
+    <details>
+      <summary>비율을 바꾸면 이미 팔린 비공개 서버 구독도 바뀌나요?</summary>
+      <p>아니요. 공식 문서에 따르면 비공개 서버 구독 수익은 <b>구매한 시점의 비율</b>이 그 구독이 취소될 때까지 계속 적용됩니다. 그래서 비율을 바꾼 뒤에도 한동안은 예전 비율로 들어오는 몫이 섞일 수 있어요. 로블록스는 이 방식이 앞으로 바뀔 수 있다고 적어 두었습니다.</p>
+    </details>
+    <details>
+      <summary>지급(Payouts) 메뉴가 안 보이거나 잠겨 있어요.</summary>
+      <p>그룹 소유자이거나 그룹 수익 관련 권한이 있어야 크리에이터 대시보드 왼쪽 ‘재무(Finances)’ 아래에 지급 페이지가 보입니다. 공식 문서는 그룹이 만들어진 지 얼마 안 됐거나 지급할 자금이 부족하면 처음엔 잠겨 있을 수 있다고 설명해요. 그룹 자금을 쓰는 권한을 주려면 2단계 인증도 켜져 있어야 합니다. 또 로블록스는 사기 방지를 위해 주기적으로 자금을 확인하며, 그동안 지급 기능이 막힐 수 있다고 안내합니다.</p>
+    </details>
+    <details>
+      <summary>유료 입장 게임도 비율로 나눌 수 있나요?</summary>
+      <p><b>현지 통화(현금)</b>로 유료 입장을 받는 게임은 그룹 팀원끼리 지급을 나눌 수 없다고 공식 문서에 적혀 있습니다. 이런 게임이라면 정기 지급 비율이 아니라 다른 방법으로 정산을 정해 두어야 해요.</p>
+    </details>
+    <details>
+      <summary>한 번만 보내는 지급은 어떻게 하나요?</summary>
+      <p>일회성 지급(One-time payouts)은 여러 명에게 금액을 정해 한꺼번에 보낼 수 있습니다. ‘Robux 보내기’에서 받는 사람을 고르거나, <code>userId</code>와 <code>payoutInRobux</code> 두 열이 있는 .csv 파일을 올리면 돼요. 보낼 때 2단계 인증 확인과 받는 사람 자격 확인을 거칩니다.</p>
+    </details>
+    <details>
+      <summary>팀원끼리 수익 문제로 다투면 로블록스가 정리해 주나요?</summary>
+      <p>아닙니다. 공식 문서는 그룹 안에서 갈등이 생겨도 로블록스가 중재하거나 분쟁을 해결해 줄 수 없다고 분명히 적어 둡니다. 비율과 역할 권한은 처음부터 글로 정리해 두고, 그룹 자금을 쓸 수 있는 권한은 꼭 필요한 사람에게만 주세요.</p>
+    </details>
+
+    <h2>출처와 기준일</h2>
+    <ul class="source">
+      <li>정기·일회성 지급, 두 단계 분할 순서와 Laser Maze 예시, 비공개 서버 구독 비율, 유료 입장 제한, 2단계 인증, 분쟁 비중재: <a href="https://create.roblox.com/docs/projects/groups" rel="nofollow">Roblox Creator Hub – Groups (teams)</a></li>
+      <li>그룹 지급과 Earned Robux, DevEx 표준 비율(0.0038달러)과 최소 30,000: <a href="https://create.roblox.com/docs/production/monetization/developer-exchange" rel="nofollow">Roblox Creator Hub – Developer Exchange</a></li>
+      <li>그룹 자금 주기적 확인, 지급 권한: <a href="https://en.help.roblox.com/hc/en-us/articles/203313830" rel="nofollow">Roblox 고객센터 – Community Clothing, Revenue Management, and Payouts</a></li>
+      <li>모든 자료 2026년 12월 7일 확인. 기본 입력값은 공식 문서의 예시입니다.</li>
+    </ul>
+
+    <section class="related">
+      <h2>이것도 함께 보세요</h2>
+      <ul>
+        <li><a href="../">로벅스 계산기<span>로벅스↔원화, DevEx 수익, 게임패스 수수료</span></a></li>
+        <li><a href="../../guide/roblox-monetization/">로블록스 게임 수익화 가이드<span>게임패스·개발자 상품·구독·광고·DevEx 총정리</span></a></li>
+        <li><a href="../ugc/">UGC 아이템 수익 계산기<span>아바타 아이템 가격별 30~70% 수익 비율</span></a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    © 2026 틈새계산기 · Roblox, Robux는 Roblox Corporation의 상표입니다. 이 사이트는 Roblox와 제휴하지 않은 비공식 도구입니다.
+  </div>
+</footer>
+<script src="gp.js?v=1"></script>
+</body>
+</html>

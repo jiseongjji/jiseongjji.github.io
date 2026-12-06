@@ -204,3 +204,12 @@ details p { margin: 8px 0 0; color: var(--text); }
 .article table td, .article table th { text-align: left; }
 
 .site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 13px; color: var(--muted); }
+
+/* 비율 나누기 표 (roblox/group-payout) */
+.split-head, .split-row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) 36px; gap: 6px; align-items: center; }
+.split-head { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.split-row { margin-bottom: 6px; }
+.split-row input[type="text"] { font-size: 16px; padding: 9px 8px; min-width: 0; }
+.split-row .del { border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 10px; height: 40px; cursor: pointer; font-size: 18px; line-height: 1; padding: 0; }
+.split-sum { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) 36px; gap: 6px; font-size: 14px; padding: 4px 0 10px; }
+.split-sum b.over { color: #c0392b; }
