@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS 스토어 환불 가능 여부 확인 – 14일·다운로드 조건 (PS5·PS4·PS Plus)</title>
+<meta name="description" content="플레이스테이션 스토어에서 산 게임, DLC, 시즌 패스, 게임 내 화폐, 예약주문, PS Plus가 지금 환불되는지 확인하세요. 구매일을 넣으면 14일 마감까지 남은 날과 PS Plus 일할 환불 예상액을 한국 공식 환불 규정 기준으로 알려 드립니다.">
+<link rel="canonical" href="https://jiseongjji.github.io/ps-store-refund/">
+<meta property="og:title" content="PS 스토어 환불 가능 여부 확인 – 14일 계산기">
+<meta property="og:description" content="PS5·PS4 게임, DLC, 예약주문, PS Plus 환불이 지금 되는지, 언제까지인지 알려 드려요">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jiseongjji.github.io/ps-store-refund/">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../">틈새<span>계산기</span></a>
+    <nav><a href="../">전체 목록</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumb"><a href="../">홈</a> › 게임</div>
+    <h1>PS 스토어 환불 가능 여부 확인</h1>
+    <p class="lead">세일이라 일단 담았는데 막상 하려니 손이 안 가는 게임, 잘못 누른 DLC, 깜빡하고 갱신된 PS Plus. PlayStation Store는 구매 후 14일 안이라도 <b>한 번 실행하면</b> 환불이 막히는 구조라 스팀과 기준이 꽤 다릅니다. 무엇을 샀는지 고르고 날짜를 넣으면 지금 환불되는지, 언제까지인지 알려 드려요.</p>
+
+    <div class="card">
+      <div class="field">
+        <label for="pType">무엇을 샀나요?</label>
+        <select id="pType">
+          <option value="game">게임·DLC (추가 콘텐츠)</option>
+          <option value="season">시즌 패스</option>
+          <option value="item">게임 내 소모성 콘텐츠 (가상 화폐·부스트·스킨)</option>
+          <option value="pre">예약주문 (발매 전에 산 게임)</option>
+          <option value="bundle">프로모션 번들 (예: 3 for 2)</option>
+          <option value="sub">PS Plus 등 정기구독</option>
+          <option value="wallet">PlayStation 지갑 충전</option>
+          <option value="outside">스토어 밖에서 산 코드·디스크</option>
+          <option value="onlineId">온라인 ID 변경 비용</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <div class="field" id="fDate">
+          <label for="pDate" id="pDateLabel">구매일</label>
+          <input id="pDate" type="date">
+        </div>
+        <div class="field" id="fRel">
+          <label for="pRel">공식 발매일</label>
+          <input id="pRel" type="date">
+          <div class="hint">모르면 비워 두세요</div>
+        </div>
+      </div>
+
+      <div class="row" id="fSub">
+        <div class="field">
+          <label for="pLen">결제 기간</label>
+          <select id="pLen">
+            <option value="1">1개월</option>
+            <option value="3">3개월</option>
+            <option value="12" selected>12개월</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pPrice">결제 금액 (원)</label>
+          <input id="pPrice" type="text" inputmode="numeric" placeholder="거래 내역의 금액" autocomplete="off">
+          <div class="hint">비워 두면 기간만 알려 드려요</div>
+        </div>
+      </div>
+
+      <div class="field" id="fChecks">
+        <label>해당하면 체크</label>
+        <div class="seg" style="flex-direction:column;align-items:flex-start">
+          <label><input type="checkbox" id="cUsed"> <span id="cUsedT">게임을 실행(사용)했거나 스트리밍했다</span></label>
+          <label id="cFreeL"><input type="checkbox" id="cFree"> 프로모션 등으로 무료로 받은 것이다</label>
+          <label><input type="checkbox" id="cDefect"> 실행이 안 되는 등 결함이 있다</label>
+        </div>
+      </div>
+
+      <div class="result" id="pResult" aria-live="polite"></div>
+    </div>
+
+    <h2>사용법</h2>
+    <p>구매일은 계정의 <b>거래 내역</b>에서 확인할 수 있습니다. 주문번호도 같은 곳에 있으니 신청할 때 함께 적어 두세요. 예약주문이라면 스토어의 게임 페이지에 적힌 발매일도 함께 넣으세요. PS Plus는 처음 가입한 날이 아니라 <b>이번에 돈이 나간 날(갱신일)</b>을 넣어야 맞게 나옵니다.</p>
+    <p>결과가 “환불 요청 가능”이면 PlayStation 고객지원의 카카오톡 상담으로 신청합니다. 온라인 ID, 로그인 이메일, 연락처, 이름, 구매 내역(아이템·구매일·주문번호)을 미리 준비해 두면 빨라요. 신청한 뒤 처리될 때까지 그 게임을 실행하거나 스트리밍하면 요청이 거절될 수 있으니 기다리는 동안에도 손대지 마세요.</p>
+
+    <h2>계산 원리 – 항목별 환불 기준</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>항목</th><th>기간</th><th>조건</th></tr></thead>
+        <tbody>
+          <tr><td>게임·DLC</td><td>구매 후 14일</td><td>사용(실행)·스트리밍하지 않았을 것</td></tr>
+          <tr><td>시즌 패스</td><td>구매 후 14일</td><td>포함된 콘텐츠를 사용하지 않았을 것</td></tr>
+          <tr><td>게임 내 소모성 콘텐츠</td><td>구매 후 14일</td><td>가상 화폐는 쓰지 않았고, 부스트·스킨은 다운로드하지 않았을 것. 무료로 받은 것은 불가</td></tr>
+          <tr><td>예약주문</td><td>발매 전엔 언제든, 발매 후엔 구매 후 14일</td><td>본편을 다운로드·사용·스트리밍하지 않았을 것</td></tr>
+          <tr><td>프로모션 번들</td><td>구매 후 14일</td><td>번들 안 제품을 하나도 사용·스트리밍하지 않았을 것</td></tr>
+          <tr><td>정기구독(PS Plus 등)</td><td>14일 안 전액, 그 뒤 일할</td><td>최초 구매일·갱신일 기준. 무료 체험은 체험 시작일 기준</td></tr>
+          <tr><td>지갑 충전</td><td>기간 언급 없음</td><td>안 쓴 잔액만, 통장 사본 등 제출</td></tr>
+          <tr><td>스토어 밖 구매</td><td>소니 환불 불가</td><td>산 곳에 문의</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>계산기는 구매일에 14일을 더해 마감일을 구하고 오늘과 비교합니다. 예를 들어 12월 1일에 산 게임은 12월 15일 무렵이 마감이고, 12월 8일에 확인하면 “7일 남음”으로 나옵니다. 여기에 “실행했다” 같은 체크가 하나라도 있으면 날짜가 남아 있어도 정책상 대상이 아닙니다.</p>
+    <p>PS Plus를 14일이 지나 취소하면 남은 기간만큼 일할 계산해 돌려준다고 규정에 적혀 있지만, 정확한 계산식은 공개돼 있지 않습니다. 그래서 계산기는 <b>결제 금액 × 남은 일수 ÷ 전체 일수</b>로 어림합니다. 예를 들어 12개월(365일)짜리를 90,000원에 결제하고 300일이 남았다면 90,000 × 300 ÷ 365 ≈ 73,973원입니다. 실제 환불액은 소니 계산에 따라 다를 수 있는 <b>예상치</b>예요.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>다운로드만 하고 실행은 안 했는데 환불되나요?</summary>
+      <p>게임·DLC 항목의 한국어 규정은 “사용 또는 스트리밍 하지 않은 경우”라고 적고 있어 다운로드 자체를 금지 조건으로 적지는 않았습니다. 다만 예약주문 체크리스트는 “본 제품을 다운로드하지 않았을 것”, 부스트·스킨은 “다운로드하지 않았을 것”이 조건이에요. 환불할지 고민 중이라면 내려받기 전에 결정하는 편이 안전합니다.</p>
+    </details>
+    <details>
+      <summary>환불한 돈은 언제, 어디로 들어오나요?</summary>
+      <p>고객지원 안내에 따르면 환불은 10일 안에 받을 수 있고, 가능하면 구매에 쓴 결제 수단으로 돌아갑니다. 지갑 잔액이나 바우처로 산 것처럼 원래 수단으로 돌려줄 수 없는 경우에는 PlayStation 지갑으로 들어와요. 환불 규정에는 요청을 받고 3영업일 안에 환불 조치를 하겠다고 적혀 있습니다.</p>
+    </details>
+    <details>
+      <summary>게임 안에서 산 코인도 같은 기준인가요?</summary>
+      <p>네, 구매 후 14일과 “쓰지 않았을 것”이 기준입니다. 차이는 전달 시점이에요. 스토어에서 산 콘텐츠는 다음에 게임을 시작할 때 들어오지만, 게임 안 상점에서 산 콘텐츠는 바로 게임에 들어갑니다. 코인 묶음 중 일부라도 썼다면 남은 부분만 따로 환불받을 수도 없어요.</p>
+    </details>
+    <details>
+      <summary>예약주문했는데 발매 후에 마음이 바뀌었어요.</summary>
+      <p>발매 후에는 <b>발매일이 아니라 구매일</b>부터 14일입니다. 발매 한 달 전에 예약했다면 발매일엔 이미 14일이 지나 있어서, 사실상 발매 전에 취소해야 해요. 예약 특전으로 바로 받은 아이템이 있었다면 취소와 함께 쓸 수 없게 됩니다.</p>
+    </details>
+    <details>
+      <summary>PS Plus 자동 갱신을 끄면 바로 환불되나요?</summary>
+      <p>아니요. 자동 갱신 해지는 다음 결제를 막을 뿐이고, 이미 낸 기간은 만료일까지 그대로 쓸 수 있습니다. 이미 결제된 금액을 돌려받으려면 따로 구매 취소(환불)를 요청해야 해요.</p>
+    </details>
+    <details>
+      <summary>온라인 쇼핑몰이나 매장에서 산 PS Plus 이용권 코드도 되나요?</summary>
+      <p>PlayStation Store 밖에서 산 바우처 코드나 게임 타이틀은 소니가 환불하지 않습니다. 코드를 판 곳의 환불 정책을 따르니 구매처에 문의하세요.</p>
+    </details>
+
+    <h2>출처와 기준일</h2>
+    <ul class="source">
+      <li><a href="https://www.playstation.com/ko-kr/legal/playstation-store-cancellation-policy/" rel="nofollow">PlayStation™Store 환불 규정 (한국)</a> (2026-12-08 확인)</li>
+      <li><a href="https://www.playstation.com/ko-kr/support/store/ps-store-refund-request/" rel="nofollow">PlayStation Store 구매 환불 요청 방법 – 체크리스트와 FAQ</a> (2026-12-08 확인)</li>
+      <li>이 계산기는 한국 규정 문구를 기준으로 한 참고용입니다. PS Plus 일할 환불액은 규정에 계산식이 없어 일수 비율로 어림한 값이며, 최종 판단은 PlayStation 고객지원이 합니다. 결함 등 법률이 보장하는 권리는 이와 별도로 있을 수 있어요.</li>
+    </ul>
+
+    <section class="related">
+      <h2>이것도 함께 보세요</h2>
+      <ul>
+        <li><a href="../steam-refund/">스팀 환불 가능 여부 확인<span>PC 게임은 2시간·14일 기준</span></a></li>
+        <li><a href="../google-play-refund/">구글 플레이 환불 가능 여부 확인<span>모바일 게임 결제라면: 48시간 계산기</span></a></li>
+        <li><a href="../app-store-refund/">앱스토어 환불 기간 확인<span>아이폰 게임 아이템·구독</span></a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    © 2026 틈새계산기 · PlayStation은 Sony Interactive Entertainment Inc.의 상표이며, 이 사이트는 소니와 관련이 없습니다.
+  </div>
+</footer>
+
+<script src="ps.js?v=1"></script>
+</body>
+</html>
