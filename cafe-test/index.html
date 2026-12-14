@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나와 닮은 카페 메뉴 테스트 – 일상 질문 12개로 보는 내 성향</title>
+<meta name="description" content="넷플릭스 고르기, 약속 40분 전, 무료배송 기준 앞에서… 일상 질문 12개로 내 성향(모험형·탐구형·산뜻형·발굴형·포근형·고요형·충전형·한결형)과 닮은 카페 메뉴를 알려 드려요. 친구와 결과를 비교해 보세요.">
+<link rel="canonical" href="https://jiseongjji.github.io/cafe-test/">
+<meta property="og:title" content="나와 닮은 카페 메뉴 테스트 ☕">
+<meta property="og:description" content="일상 질문 12개로 보는 내 성향, 그리고 닮은 카페 메뉴. 너는 아이스 아메리카노야, 시그니처 라떼야?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jiseongjji.github.io/cafe-test/">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .ct-meters { display: grid; gap: 14px; margin: 4px 0 8px; }
+  .ct-labels { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 5px; }
+  .ct-track { position: relative; height: 8px; border-radius: 4px; background: var(--line); }
+  .ct-track::after { content: ''; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--muted); opacity: .5; }
+  .ct-track i { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); }
+  .ct-menu { text-align: center; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin: 20px 0 14px; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../">틈새<span>계산기</span></a>
+    <nav><a href="../">전체 목록</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumb"><a href="../">홈</a> › 테스트</div>
+
+    <div class="card" id="app">
+      <section id="start">
+        <div class="result-emoji" aria-hidden="true">☕</div>
+        <h1>나와 닮은 카페 메뉴 테스트</h1>
+        <p class="lead" style="margin-bottom:16px">“커피 취향이 뭐예요?”를 묻는 테스트가 아니에요. 넷플릭스 켜는 순간, 약속 장소에 너무 일찍 도착했을 때, 무료배송 기준에 조금 모자랐을 때처럼 평소 내 모습을 묻는 질문 12개로 성향을 알아보고, 그 성향과 닮은 카페 메뉴를 골라 드려요.</p>
+        <button class="btn btn-primary" id="startBtn" style="width:100%">테스트 시작하기</button>
+      </section>
+
+      <section id="quiz" hidden>
+        <div class="quiz-progress"><div id="bar"></div></div>
+        <div class="quiz-count" id="qCount"></div>
+        <p class="quiz-q" id="qText"></p>
+        <div class="quiz-opts" id="qOpts"></div>
+        <div class="btn-row"><button class="btn" id="backBtn">← 이전 질문</button></div>
+      </section>
+
+      <section id="result" hidden aria-live="polite"></section>
+    </div>
+
+    <h2>성향 8가지와 닮은 메뉴</h2>
+    <ul class="type-grid">
+      <li><b>☕ 모험형</b>시즌 한정 시그니처 라떼 · 새것이 반갑고, 즐길 땐 아끼지 않아요</li>
+      <li><b>🫖 탐구형</b>산미 있는 핸드드립 · 새로운 걸 천천히 깊게 파고들어요</li>
+      <li><b>🍹 산뜻형</b>과일 에이드 · 가볍게 시도하고 기분 좋게 써요</li>
+      <li><b>🧊 발굴형</b>새 원두 콜드브루 · 좋은 걸 빨리 찾아 군더더기 없이 골라요</li>
+      <li><b>🍰 포근형</b>바닐라 라떼와 조각 케이크 · 아는 맛을 느긋하고 풍성하게 즐겨요</li>
+      <li><b>🍵 고요형</b>따뜻한 유자차 · 조용하고 담백하게 오래 머물러요</li>
+      <li><b>🧋 충전형</b>아이스 카페모카 · 빠르게 처리하고 확실하게 보상해요</li>
+      <li><b>🥤 한결형</b>아이스 아메리카노 · 고민 없이 한결같아요</li>
+    </ul>
+
+    <h2>이 테스트는 어떻게 만들었나요?</h2>
+    <p>성향을 세 가지 축으로 나눴어요. 첫째는 <strong>새로움에 대한 태도</strong>(처음 보는 걸 시도하는지, 익숙한 걸 고르는지), 둘째는 <strong>시간을 쓰는 속도</strong>(느긋하게 머무르는지, 빠르게 처리하는지), 셋째는 <strong>나를 위한 씀씀이</strong>(작은 사치를 즐기는지, 담백하고 알뜰한지)입니다. 세 축이 각각 두 방향이라 2×2×2, 모두 여덟 가지 성향이 나와요.</p>
+    <p>질문 12개는 축마다 4개씩 맡습니다. “넷플릭스를 켰다”와 “휴대폰을 새로 샀다”는 첫째 축, “약속 장소에 40분 일찍 도착했다”와 “영상 재생 속도”는 둘째 축, “무료배송 기준에 조금 모자란다”와 “여행 숙소 고르기”는 셋째 축 질문이에요. 카페 이야기는 질문에 한 번도 나오지 않아요. 메뉴를 고르게 하면 그냥 좋아하는 메뉴가 나올 뿐이라, 평소 행동에서 성향을 읽는 쪽으로 만들었습니다.</p>
+    <p>보기 네 개는 한쪽으로 강하게(2점), 약하게(1점), 반대쪽으로 약하게, 강하게 기울어 있고, 화면에서는 순서를 섞어 두었어요. 계산 예시를 들어 볼게요. 첫째 축 네 질문에서 +2, +1, −1, +1을 골랐다면 합이 +3이라 “새로운 것에 도전” 쪽입니다. 둘째 축이 −2, −1, +1, −1로 합 −3이면 “빠르게 처리”, 셋째 축이 +1, +2, −1, +1로 합 +3이면 “나를 위한 작은 사치”예요. 세 방향을 합치면 산뜻형, 닮은 메뉴는 🍹 과일 에이드입니다. 합이 정확히 0이면 그 축의 마지막 질문에서 고른 쪽을 따라가요.</p>
+    <p>결과가 한쪽으로 쏠리지 않는지도 확인했어요. 12문항에서 나올 수 있는 응답 조합 16,777,216가지(4의 12제곱)를 모두 계산해 보면 여덟 성향이 정확히 12.5%씩 나옵니다. 결과 화면의 “세 가지 성향 막대”는 축마다 합이 어느 쪽으로 얼마나 기울었는지 보여 줘서, 가운데 근처라면 양쪽 성향을 다 가진 셈이에요.</p>
+    <p>성향과 메뉴를 잇는 부분은 이 사이트가 붙인 비유예요. 계절마다 새로 나오고 기꺼이 돈을 쓰게 되는 시그니처 라떼는 모험형, 언제 어디서나 같은 맛으로 주문이 끝나는 아이스 아메리카노는 한결형처럼 메뉴의 성질을 성향에 빗댔습니다. 특정 브랜드나 실제 가게의 메뉴와는 관계가 없고, 심리 검사가 아니라 재미로 하는 테스트예요.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>내가 평소 마시는 메뉴와 결과가 달라요.</summary>
+      <p>자연스러운 일이에요. 질문에 카페 이야기가 하나도 없는 이유도 그래서입니다. 평소 마시는 메뉴는 취향, 결과 메뉴는 일상 행동에서 읽은 성향의 비유라서 서로 달라도 이상하지 않아요. 아메리카노만 마시는 모험형도, 시그니처 라떼만 찾는 한결형도 얼마든지 있습니다.</p>
+    </details>
+    <details>
+      <summary>MBTI랑 같은 건가요?</summary>
+      <p>아니요. 문항이나 채점 방식을 가져온 게 아니라, 이 사이트가 일상 장면을 골라 직접 만든 세 축 테스트이고 공식 심리 검사가 아닙니다.</p>
+    </details>
+    <details>
+      <summary>할 때마다 결과가 달라져요.</summary>
+      <p>채점 방식은 고정이라, 결과가 달라졌다면 답이 달라진 거예요. 특히 성향 막대의 동그라미가 가운데 선 근처에 있었다면 한두 문항 차이로 반대편 성향이 나올 수 있어요. 그런 축은 상황에 따라 양쪽 모습이 다 나오는 편이라는 뜻입니다.</p>
+    </details>
+    <details>
+      <summary>“취향이 부딪히기 쉬운 메뉴”인 친구와는 안 맞나요?</summary>
+      <p>그런 뜻이 아니에요. 세 축 중 두 가지 이상이 반대라서 같이 있을 때 서로의 방식이 낯설 수 있다는 정도입니다. 예를 들어 모험형은 새 가게를 가고 싶어 하고 고요형은 늘 가던 조용한 곳을 좋아하죠. 서로 다른 점을 알면 오히려 약속 장소를 정할 때 편해져요.</p>
+    </details>
+    <details>
+      <summary>친구에게 결과를 보내면 뭐가 보이나요?</summary>
+      <p>“결과 공유하기”로 보낸 링크에는 결과 이름만 들어가요(?r=결과). 친구 화면에는 내 성향 설명과 닮은 메뉴가 보이고, 성향 막대처럼 내 답에 따라 달라지는 부분은 보이지 않아요. 답한 내용은 어디에도 저장되거나 전송되지 않습니다.</p>
+    </details>
+
+    <section class="related">
+      <h2>이것도 해 보세요</h2>
+      <ul>
+        <li><a href="../weather-test/">나와 닮은 날씨 테스트<span>일상 질문 12개로 보는 내 성향과 날씨</span></a></li>
+        <li><a href="../taste-test/">식성 프로필 테스트<span>음식 질문 10개로 그리는 내 입맛 지도</span></a></li>
+        <li><a href="../plant-test/">나와 닮은 식물 테스트<span>10문항으로 알아보는 내 성격 식물</span></a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    © 2026 틈새계산기 · 재미로 즐기는 테스트입니다. 공식 심리 검사가 아닙니다.
+  </div>
+</footer>
+
+<script src="cafe.js?v=1"></script>
+</body>
+</html>
