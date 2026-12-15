@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마인크래프트 스택·상자 계산기 – 아이템 몇 칸, 상자 몇 개? 화로 제련 시간까지</title>
+<meta name="description" content="마인크래프트 아이템 개수를 넣으면 필요한 칸 수, 상자·큰 상자·셜커 상자 개수를 계산합니다. 화로로 구울 때 걸리는 시간과 석탄·숯·용암 양동이 같은 연료 개수도 알려 줘요.">
+<link rel="canonical" href="https://jiseongjji.github.io/minecraft-stack/">
+<meta property="og:title" content="마인크래프트 스택·상자 계산기">
+<meta property="og:description" content="아이템 몇 개면 상자 몇 개? 화로 제련 시간과 연료까지">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jiseongjji.github.io/minecraft-stack/">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../">틈새<span>계산기</span></a>
+    <nav><a href="../">전체 목록</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumb"><a href="../">홈</a> › 게임</div>
+    <h1>마인크래프트 스택·상자 계산기</h1>
+    <p class="lead">건축용 돌 5,000개를 모았는데 상자가 몇 개나 필요할까요? 철 광석 3스택을 구우려면 석탄을 몇 개 챙겨야 할까요? 개수만 넣으면 칸 수와 상자 수, 화로 시간과 연료 양을 바로 계산해 드립니다.</p>
+
+    <div class="card">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="store">저장 공간</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="smelt">화로 제련</button>
+      </div>
+
+      <section class="panel" data-panel="store">
+        <div class="row">
+          <div class="field">
+            <label for="sCount">아이템 개수</label>
+            <input id="sCount" type="text" inputmode="numeric" value="5000" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="sSize">한 칸에 들어가는 수</label>
+            <select id="sSize">
+              <option value="64" selected>64개 (대부분의 아이템)</option>
+              <option value="16">16개 (일부 투척물 등)</option>
+              <option value="1">1개 (도구·방어구 등 쌓이지 않는 것)</option>
+            </select>
+          </div>
+        </div>
+        <div class="result" id="sResult" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" data-panel="smelt" hidden>
+        <div class="row">
+          <div class="field">
+            <label for="fCount">굽거나 녹일 개수</label>
+            <input id="fCount" type="text" inputmode="numeric" value="192" autocomplete="off">
+            <div class="hint">3스택이면 192</div>
+          </div>
+          <div class="field">
+            <label for="fFurn">화로 수</label>
+            <input id="fFurn" type="text" inputmode="numeric" value="2" autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label for="fFuel">연료</label>
+          <select id="fFuel">
+            <option value="8" selected>석탄 (1개로 8개)</option>
+            <option value="8">숯 (1개로 8개)</option>
+            <option value="1.5">원목에서 나온 판자 (1개로 1.5개)</option>
+            <option value="12">블레이즈 막대 (1개로 12개)</option>
+            <option value="20">말린 켈프 블록 (1개로 20개)</option>
+            <option value="80">석탄 블록 (1개로 80개)</option>
+            <option value="100">용암 양동이 (1개로 100개)</option>
+          </select>
+        </div>
+        <div class="result" id="fResult" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <h2>사용법</h2>
+    <p><b>저장 공간</b> 탭에는 가진 아이템 개수를 넣고, 그 아이템이 한 칸에 몇 개까지 쌓이는지 고르세요. 블록과 대부분의 재료는 64개, 일부는 16개, 내구도가 있는 도구나 방어구는 쌓이지 않아 1개입니다. 결과로 필요한 칸 수와 함께 상자, 큰 상자, 셜커 상자가 몇 개 필요한지 나옵니다.</p>
+    <p><b>화로 제련</b> 탭에는 굽거나 녹일 개수와 화로 수, 쓸 연료를 고릅니다. 총 걸리는 시간과 필요한 연료 개수가 나와요. 화로를 여러 개 나란히 돌리면 시간이 줄지만 연료 총량은 그대로라는 점도 함께 확인할 수 있습니다.</p>
+
+    <h2>계산 원리</h2>
+    <p>저장 공간은 개수를 한 칸에 들어가는 수로 나눠 올림한 값이 칸 수입니다. 상자는 27칸, 큰 상자(상자 두 개를 붙인 것)는 54칸, 셜커 상자도 27칸이라서 칸 수를 각각 27이나 54로 나눠 올림하면 개수가 나옵니다.</p>
+    <p>예를 들어 돌 5,000개는 5,000 ÷ 64 = 78.1이라 꽉 찬 78칸에 8개가 남아 총 <b>79칸</b>입니다. 79 ÷ 27 = 2.93이므로 상자는 3개, 79 ÷ 54 = 1.46이므로 큰 상자는 2개가 필요해요. 내 인벤토리는 보관 27칸과 핫바 9칸을 합쳐 36칸이라, 79칸이면 세 번에 나눠 옮기게 됩니다. 셜커 상자를 3개 쓰면 한 번에 들고 다닐 수 있지만, 셜커 상자 안에 다른 셜커 상자는 넣을 수 없습니다.</p>
+    <p>화로는 아이템 하나를 굽는 데 10초(200틱)가 걸립니다. 연료마다 한 개로 구울 수 있는 개수가 정해져 있고(석탄 8개, 용암 양동이 100개 등), 필요한 연료는 굽는 개수를 그 값으로 나눠 올림하면 됩니다. 철 광석 192개를 화로 2개로 구우면 한 화로가 96개씩 맡아 96 × 10 = 960초, 곧 16분이 걸리고, 석탄은 192 ÷ 8 = <b>24개</b>가 듭니다. 화로 4개로 늘리면 48개씩이라 8분이지만 석탄 24개는 그대로예요.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>어떤 아이템이 16개씩 쌓이고, 어떤 건 안 쌓이나요?</summary>
+      <p>위키는 “대부분의 아이템은 64개, 투척물처럼 일부는 16개, 내구도가 있는 아이템은 쌓이지 않는다”고 설명합니다. 개별 아이템 목록은 버전에 따라 달라질 수 있어서 이 계산기에는 넣지 않았어요. 칸에 쌓이는 수를 직접 고르는 방식이니, 헷갈리면 인벤토리에서 실제로 쌓이는 개수를 확인해서 선택하세요.</p>
+    </details>
+    <details>
+      <summary>셜커 상자를 셜커 상자에 넣을 수 있나요?</summary>
+      <p>넣을 수 없습니다. 셜커 상자는 다른 셜커 상자와 가방을 뺀 모든 보관함에 넣을 수 있어요. 상자 속에 셜커 상자를 넣어 두는 것은 가능합니다.</p>
+    </details>
+    <details>
+      <summary>통(배럴)과 엔더 상자는 몇 칸인가요?</summary>
+      <p>통도 상자와 같은 27칸입니다. 엔더 상자도 27칸으로 알려져 있어요. 그래서 이 계산기의 “상자 N개” 숫자는 통으로 바꿔 읽어도 됩니다. 다만 큰 상자(54칸)는 상자 두 개를 나란히 붙였을 때만 만들어져요.</p>
+    </details>
+    <details>
+      <summary>화로를 여러 개 쓰면 연료도 더 드나요?</summary>
+      <p>아니요. 연료 총량은 굽는 개수에 의해서만 정해집니다. 화로 수를 늘리면 시간이 줄 뿐이에요. 다만 화로마다 연료를 따로 채워야 하니 챙겨 가는 연료는 화로 수만큼 나눠 넣게 됩니다.</p>
+    </details>
+    <details>
+      <summary>판자 연료가 1.5개로 나오는 이유는요?</summary>
+      <p>판자 한 개는 15초 동안 타서 10초짜리 제련을 1.5번 할 수 있기 때문입니다. 계산기는 필요한 연료를 올림해 보여 줍니다.</p>
+    </details>
+    <details>
+      <summary>용광로, 훈연기 같은 다른 화로는요?</summary>
+      <p>이 계산기는 기본 화로 기준(아이템 하나에 10초)입니다. 다른 제련 장치의 속도는 확인한 공식 자료가 없어서 넣지 않았어요.</p>
+    </details>
+
+    <h2>출처와 기준일</h2>
+    <ul class="source">
+      <li>Minecraft Wiki – <a href="https://minecraft.wiki/w/Inventory" rel="nofollow">Inventory</a> (인벤토리 보관 27칸·핫바 9칸, 대부분 64개·일부 16개·내구도 아이템은 안 쌓임) – 2026-12-16 확인</li>
+      <li>Minecraft Wiki – <a href="https://minecraft.wiki/w/Chest" rel="nofollow">Chest</a> (상자 27칸, 큰 상자 54칸), <a href="https://minecraft.wiki/w/Barrel" rel="nofollow">Barrel</a> (27칸), <a href="https://minecraft.wiki/w/Shulker_Box" rel="nofollow">Shulker Box</a> (27칸, 셜커 상자 안에 셜커 상자 불가) – 2026-12-16 확인</li>
+      <li>Minecraft Wiki – <a href="https://minecraft.wiki/w/Smelting" rel="nofollow">Smelting</a> (한 개당 10초, 연료별 제련 개수) – 2026-12-16 확인</li>
+      <li>모장(Mojang)이 이 수치를 정리한 문서를 따로 공개하지 않아, 게임 데이터를 정리한 Minecraft Wiki를 기준으로 했습니다. 엔더 상자 27칸은 위키 Shulker Box 문서의 비교 문장에서 확인한 값입니다.</li>
+    </ul>
+
+    <section class="related">
+      <h2>이것도 함께 보세요</h2>
+      <ul>
+        <li><a href="../minecraft-xp/">마인크래프트 경험치 계산기<span>레벨 30까지 몇 포인트? 레벨별 경험치 표</span></a></li>
+        <li><a href="../minecraft-nether/">마인크래프트 네더 좌표 계산기<span>오버월드↔네더 포털 좌표 변환과 거리 비교</span></a></li>
+        <li><a href="../gacha/">뽑기 확률 계산기<span>1% 아이템, 100번 뽑으면 정말 나올까?</span></a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    © 2026 틈새계산기 · Minecraft는 Mojang의 상표이며, 이 사이트는 Mojang과 관련이 없습니다.
+  </div>
+</footer>
+
+<script src="stack.js?v=1"></script>
+</body>
+</html>
