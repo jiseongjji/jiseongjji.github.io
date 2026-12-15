@@ -1,14 +1,17 @@
 (function () {
   'use strict';
 
-  // 로블록스 한국어 공식 구매 페이지(2026-12-01 확인)
+  // 로블록스 한국어 공식 구매 페이지(2026-12-15 확인)
   // price: 원, web: 웹 결제 시(보너스 포함), app: 기본 수량
   var PACKAGES = [
     { price: 4400,   app: 240,   web: 270 },
     { price: 7500,   app: 400,   web: 500 },
+    { price: 10500,  app: 560,   web: 700 },
     { price: 15000,  app: 800,   web: 1000 },
+    { price: 18000,  app: 960,   web: 1200 },
     { price: 22000,  app: 1200,  web: 1500 },
     { price: 30000,  app: 1700,  web: 2000 },
+    { price: 37000,  app: 2200,  web: 2550 },
     { price: 49000,  app: 3150,  web: 3625 },
     { price: 79000,  app: 4500,  web: 5250 },
     { price: 149000, app: 10000, web: 11000 },
