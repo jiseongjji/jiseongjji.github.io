@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://jiseongjji.github.io/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://jiseongjji.github.io/roblox/</loc>
@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://jiseongjji.github.io/steam-refund/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://jiseongjji.github.io/minecraft-nether/</loc>
@@ -82,7 +82,7 @@
   </url>
   <url>
     <loc>https://jiseongjji.github.io/parcel/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://jiseongjji.github.io/weather-test/</loc>
@@ -107,5 +107,9 @@
   <url>
     <loc>https://jiseongjji.github.io/roblox/private-server/</loc>
     <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://jiseongjji.github.io/download-time/</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
 </urlset>
