@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로블록스 팀 게임 제작 체크리스트 – 그룹 권한·Team Create·수익 배분</title>
+<meta name="description" content="친구들과 로블록스 게임을 만들기 전에 확인할 것: 그룹 소유와 역할 권한, 2단계 인증, Team Create 나이 제한, 장소 복사 설정, 게임 소유권 이전까지 Roblox Creator Hub 공식 문서 기준 체크리스트.">
+<link rel="canonical" href="https://jiseongjji.github.io/guide/roblox-team-checklist/">
+<meta property="og:title" content="로블록스 팀 게임 시작 전 체크리스트">
+<meta property="og:description" content="그룹 권한·Team Create 나이 제한·장소 복사·수익 배분, 시작하기 전에 하나씩 체크해 보세요">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jiseongjji.github.io/guide/roblox-team-checklist/">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../../">틈새<span>계산기</span></a>
+    <nav><a href="../../">전체 목록</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumb"><a href="../../">홈</a> › 가이드</div>
+    <h1>로블록스 팀 게임 시작 전 체크리스트</h1>
+    <p class="lead">“일단 같이 만들자”로 시작하면 나중에 <b>게임이 누구 것인지, 번 로벅스는 어떻게 나누는지, 누가 실수로 지운 걸 되돌릴 수 있는지</b>에서 막힙니다. 코드를 쓰기 전에 팀원과 함께 아래 항목을 체크해 보세요. 모두 Roblox Creator Hub 문서에 있는 내용입니다.</p>
+
+    <h2>먼저 확인: 우리 팀은 Team Create에서 같이 작업할 수 있을까?</h2>
+    <p>Studio에서 다른 사람과 함께 작업(Team Create)하려면 <b>먼저 나이 확인</b>(신분증 인증 또는 얼굴 나이 추정)을 해야 하고, 기본적으로는 비슷한 나이대끼리만 함께할 수 있습니다. 내 나이대와 팀원 나이대를 골라 보세요.</p>
+    <div class="card">
+      <div class="field">
+        <label for="ageMe">내 나이대</label>
+        <select id="ageMe">
+          <option value="0">9세 미만</option>
+          <option value="1">9–12세</option>
+          <option value="2">13–15세</option>
+          <option value="3" selected>16–17세</option>
+          <option value="4">18세 이상</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>팀원 나이대 (모두 선택)</label>
+        <div class="seg" id="ageMates">
+          <label><input type="checkbox" value="0"> 9세 미만</label>
+          <label><input type="checkbox" value="1"> 9–12세</label>
+          <label><input type="checkbox" value="2"> 13–15세</label>
+          <label><input type="checkbox" value="3"> 16–17세</label>
+          <label><input type="checkbox" value="4"> 18세 이상</label>
+        </div>
+      </div>
+      <div class="result" id="ageResult" aria-live="polite">팀원 나이대를 선택해 주세요.</div>
+    </div>
+
+    <h2>체크리스트</h2>
+    <div class="seg" style="margin-bottom:12px">
+      <label><input type="checkbox" id="isTransfer"> 이미 만든 <b>내 개인 게임</b>을 그룹으로 옮길 예정이에요</label>
+    </div>
+    <p id="progress" aria-live="polite" style="font-weight:700;margin:0 0 4px"></p>
+
+    <div id="list">
+      <h3>1. 그룹과 소유권</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"><span><b>게임을 그룹 소유로 만들지 정했다</b><small>그룹을 만들면 여러 사람이 같은 게임과 에셋을 쓰고 수익을 나눌 수 있습니다. 그룹 생성에는 100로벅스가 듭니다.</small></span></label></li>
+        <li><label><input type="checkbox"><span><b>누가 그룹 소유자인지, 팀이 갈라지면 어떻게 할지 글로 남겼다</b><small>Roblox는 그룹 안에서 생긴 다툼이나 의견 차이를 중재해 주지 않는다고 명시합니다. 약속은 팀끼리 정해 두어야 합니다.</small></span></label></li>
+        <li><label><input type="checkbox"><span><b>소유자가 그룹 운영 규칙을 읽었다</b><small>그룹에 올라간 콘텐츠는 커뮤니티 기준을 따라야 하고, 위반이 심하거나 반복되면 그룹이 영구 삭제될 수 있습니다. 영구 삭제를 당한 소유자는 90일 동안 새 그룹을 소유할 수 없습니다.</small></span></label></li>
+      </ul>
+
+      <h3>2. 역할과 권한</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"><span><b>역할 순서를 정리했다</b><small>역할 목록에서 위에 있을수록 권한이 높습니다. 멤버 관리 권한 중 상당수는 자기보다 아래 역할에만 쓸 수 있습니다.</small></span></label></li>
+        <li><label><input type="checkbox"><span><b>‘게임 편집’과 ‘게시’ 권한을 구분했다</b><small>편집 권한은 게임과 에셋을 고칠 수 있고, 게시 권한은 거기에 더해 Roblox에 게시까지 할 수 있습니다. 새로 합류한 사람에게는 편집부터 주는 식으로 나눌 수 있습니다.</small></span></label></li>
+        <li><label><input type="checkbox"><span><b>수익 관리·데이터 스토어 삭제 권한은 꼭 필요한 사람만 갖는다</b><small>수익 관리 권한은 정기 지급과 일회성 지급을 할 수 있습니다. 삭제 권한은 그룹 게임 전체의 데이터 스토어를 통째로 지울 수 있습니다.</small></span></label></li>
+        <li><label><input type="checkbox"><span><b>권한을 나눠 줄 사람이 2단계 인증을 켰다</b><small>역할 관리, 역할 지정, 그룹 게임 관리, 그룹 수익 관리, 데이터 스토어 삭제 권한을 <b>부여하려면</b> 2단계 인증이 켜져 있어야 합니다.</small></span></label></li>
+        <li><label><input type="checkbox"><span><b>역할마다 저장 버튼을 눌렀고, 감사 로그를 볼 수 있는 사람을 정했다</b><small>권한은 저장해야 적용됩니다. 감사 로그 권한이 있으면 Creator Dashboard의 활동 기록에서 그룹 변경 내역을 볼 수 있습니다.</small></span></label></li>
+      </ul>
+
+      <h3>3. 함께 작업하기</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"><span><b>모두 나이 확인을 마쳤다 (소유자 먼저)</b><small>그룹·게임 소유자가 나이 확인을 해야 다른 협업자들이 들어올 수 있습니다.</small></span></label></li>
+        <li><label><input type="checkbox"><span><b>나이대가 다른 팀원끼리는 신뢰 친구를 맺었거나 보호자 허용을 받았다</b><small>위의 나이대 확인 도구를 참고하세요. 처음 Team Create에 들어올 때 필요합니다.</small></span></label></li>
+        <li><label><input type="checkbox"><span><b>스크립트를 실시간으로 같이 쓸지, 초안(Drafts) 모드를 쓸지 정했다</b><small>기본은 실시간 편집(Live Scripting)입니다. 각자 테스트한 뒤 반영하고 싶으면 Studio의 Experience Settings에서 Drafts 모드를 켭니다.</small></span></label></li>
+      </ul>
+
+      <h3>4. 파일 보호와 되돌리기</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"><span><b>비공개 에셋을 넣기 전에 장소 복사 허용이 꺼져 있는지 확인했다</b><small>그룹 게임 전체를 편집할 수 있는 멤버는 복사 허용을 켤 수 있고, 켜지면 누구나 게임을 복사해 안의 에셋을 쓸 수 있습니다. 위치: Creator Dashboard → 게임 → Configurations → Places → 시작 장소 → Permissions → ‘Allow users to download a copy of this Place’.</small></span></label></li>
+        <li><label><input type="checkbox"><span><b>버전 기록에서 되돌리는 방법을 안다</b><small>되돌릴 때 누군가 협업 세션에서 편집 중이면 자동 저장이 되돌린 내용을 덮어쓸 수 있습니다. 확실히 하려면 Team Create를 잠시 끄고 되돌리세요.</small></span></label></li>
+      </ul>
+
+      <h3>5. 수익 나누기</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"><span><b>정기 지급 비율(그룹·게임별)을 합의했다</b><small>게임별 비율로 먼저 나누고, 남은 몫에 그룹 비율이 한 번 더 적용됩니다. 비율별로 각자 얼마를 받는지는 <a href="../../roblox/group-payout/">그룹 수익 배분 계산기</a>로 확인하세요.</small></span></label></li>
+        <li><label><input type="checkbox"><span><b>비공개 서버를 팔기 전에 비율을 정했다</b><small>비공개 서버 구독은 구매 시점의 분배 비율이 그 구독이 해지될 때까지 그대로 적용됩니다. 나중에 비율을 바꿔도 기존 구독에는 반영되지 않습니다.</small></span></label></li>
+        <li><label><input type="checkbox"><span><b>현지 통화 유료 액세스를 쓸 게임인지 확인했다</b><small>원화 등 현지 통화로 유료 액세스를 받는 게임은 그룹 멤버끼리 지급을 나눌 수 없습니다.</small></span></label></li>
+      </ul>
+
+      <div id="transferBlock" hidden>
+        <h3>6. 개인 게임을 그룹으로 옮길 때</h3>
+        <ul class="checklist">
+          <li><label><input type="checkbox"><span><b>이메일 인증을 했고, 받을 그룹에 게시할 권한이 있다</b><small>게시 권한이 있는 그룹으로만 옮길 수 있습니다.</small></span></label></li>
+          <li><label><input type="checkbox"><span><b>비공개 ModuleScript·InsertService 에셋과 개인 소유 패키지를 그룹 것으로 바꿨다</b><small>해당 에셋은 그룹에 업로드해야 하고, 개인이 소유한 패키지는 다시 만들거나 그룹 패키지로 교체해야 할 수 있습니다.</small></span></label></li>
+          <li><label><input type="checkbox"><span><b>이전이 수락되면 게임이 잠시 내려간다는 걸 팀이 안다</b><small>그룹이 수락하면 공개 접속이 해제되고 모든 서버가 닫힙니다. 끝난 뒤 권한을 다시 설정하고 게임을 다시 공개해야 합니다. 이전 요청은 7일 뒤 만료됩니다.</small></span></label></li>
+          <li><label><input type="checkbox"><span><b>기존 비공개 서버 구독 수익이 그룹 분배를 거치지 않는다는 걸 확인했다</b><small>기존 구독 수익은 받는 그룹으로 가되 그룹·게임 분배 비율이 적용되지 않습니다. 새 구독부터 적용됩니다.</small></span></label></li>
+          <li><label><input type="checkbox"><span><b>Open Cloud API 키를 쓰고 있다면 다시 만들어야 하는지 봤다</b><small>키의 권한은 마지막으로 생성한 사람의 접근 권한을 따릅니다. 이전으로 그 사람의 권한이 바뀌면 새 키를 만드세요.</small></span></label></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary" id="copyLeft">남은 항목 복사해서 팀에게 보내기</button>
+    </div>
+    <p id="copyMsg" class="source" aria-live="polite">체크 상태는 저장되지 않아요. 새로고침하면 처음으로 돌아갑니다.</p>
+
+    <h2>예시: 16살 두 명과 20살 한 명이 시작한다면</h2>
+    <p>16살 팀원과 20살 팀원은 나이 확인만 마치면 기본 설정으로 함께 작업할 수 있습니다. 여기에 14살 동생이 합류하면 16살 팀원과는 되지만 20살 팀원과는 기본적으로 안 됩니다. 동생이 Team Create에 처음 들어오기 전에 20살 팀원과 신뢰 친구를 맺거나, 연결된 보호자 계정에서 협업 허용 범위를 넓혀야 합니다. 조건을 못 맞춰도 편집 권한 자체는 남아서 ‘다른 이름으로 저장’으로 사본 게시, Open Cloud API 사용, Creator Hub의 게임 정보 관리는 할 수 있습니다.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>그룹 없이 내 게임에 친구를 편집자로 넣으면 안 되나요?</summary>
+      <p>됩니다. 개인 소유 게임은 Studio의 Collaborate 버튼에서 <b>Roblox 친구에게만</b> 편집 권한을 줄 수 있고, 플레이 권한은 누구에게나 줄 수 있습니다. 다만 게임 소유자는 한 사람이므로, 수익 분배와 역할 관리가 필요하면 그룹이 맞습니다.</p>
+    </details>
+    <details>
+      <summary>나 혼자 Team Create를 쓰는데도 나이 확인이 필요한가요?</summary>
+      <p>아니요. 나이 확인 조건은 Studio 협업 도구로 <b>다른 사람을 추가할 때</b> 적용됩니다.</p>
+    </details>
+    <details>
+      <summary>나중에 게임을 다른 그룹으로 또 옮길 수 있나요?</summary>
+      <p>이전받은 게임은 30일이 지나야 다시 옮길 수 있습니다. 게임 ID, 장소 ID, 주소는 이전해도 그대로입니다. 검색 노출은 제목이 같고 새 소유 그룹에 제재 이력이 없고 다시 공개하면 영향이 없지만, 다시 공개한 뒤 최대 24시간은 노출에 영향이 있을 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>정기 지급 화면이 안 보여요.</summary>
+      <p>수익 관련 권한이 없으면 보이지 않고, 권한이 있어도 그룹이 만들어진 지 얼마 안 됐거나 지급할 잔액이 부족하면 일부 그룹은 처음에 열려 있지 않을 수 있습니다.</p>
+    </details>
+
+    <h2>출처와 기준일</h2>
+    <ul class="source">
+      <li><a href="https://create.roblox.com/docs/projects/groups" rel="nofollow">Roblox Creator Hub – Groups</a> (2026-12-24 확인)</li>
+      <li><a href="https://create.roblox.com/docs/projects/group-guidelines" rel="nofollow">Group guidelines</a> (2026-12-24 확인)</li>
+      <li><a href="https://create.roblox.com/docs/projects/collaboration" rel="nofollow">Collaboration</a> – 나이대 표, Team Create (2026-12-24 확인)</li>
+      <li><a href="https://create.roblox.com/docs/projects/configure-games" rel="nofollow">Configure games</a> – 복사 허용 (2026-12-24 확인)</li>
+      <li><a href="https://create.roblox.com/docs/projects/game-ownership-transfer" rel="nofollow">Game ownership transfer</a> (2026-12-24 확인)</li>
+      <li>문서는 영어 원문을 옮겨 정리한 것이라 화면의 한국어 메뉴 이름은 다를 수 있습니다. 나이 관련 조건은 지역에 따라 더 엄격할 수 있고, 정책은 바뀔 수 있습니다.</li>
+    </ul>
+
+    <section class="related">
+      <h2>이것도 함께 보세요</h2>
+      <ul>
+        <li><a href="../../roblox/group-payout/">그룹 수익 배분 계산기<span>합의한 비율이면 각자 몇 로벅스?</span></a></li>
+        <li><a href="../roblox-monetization/">로블록스 게임 수익화 가이드<span>게임패스·개발자 상품·구독·DevEx 총정리</span></a></li>
+        <li><a href="../../roblox/private-server/">비공개 서버 수익 계산기<span>월 구독료와 Plus 구독자 보상</span></a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    © 2026 틈새계산기 · Roblox는 Roblox Corporation의 상표이며, 이 사이트는 Roblox와 관련이 없습니다.
+  </div>
+</footer>
+
+<script src="checklist.js?v=1"></script>
+<script data-goatcounter="https://jiseongjji.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
