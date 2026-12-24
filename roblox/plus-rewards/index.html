@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로블록스 Plus 수익 계산기 – 구독 유치 750로벅스·송금 10% 보상</title>
+<meta name="description" content="내 로블록스 게임에서 Roblox Plus 가입을 유도하면 얼마를 받을까? 구독자 1명당 월 250로벅스(최대 750), 비공개 서버 보상, 로벅스 송금 10%를 공식 문서 기준으로 한 번에 계산합니다.">
+<link rel="canonical" href="https://jiseongjji.github.io/roblox/plus-rewards/">
+<meta property="og:title" content="로블록스 Plus 수익 계산기">
+<meta property="og:description" content="Plus 구독 유치(1명당 최대 750로벅스) · 비공개 서버 · 송금 10% 보상을 한 번에 계산">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jiseongjji.github.io/roblox/plus-rewards/">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../../">틈새<span>계산기</span></a>
+    <nav><a href="../../">전체 목록</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumb"><a href="../../">홈</a> › <a href="../">로블록스</a> › Plus 수익</div>
+    <h1>로블록스 Plus 수익 계산기</h1>
+    <p class="lead">Roblox Plus는 플레이어에게는 할인 구독이지만, 게임을 만드는 사람에게는 수익 창구이기도 합니다. 내 게임의 안내창으로 누가 Plus에 가입하면 <b>한 명당 최대 750로벅스</b>를 받고, Plus 구독자가 내 비공개 서버에서 놀거나 내 게임 안에서 로벅스를 보낼 때도 몫이 생깁니다. 예상 인원을 넣으면 세 가지를 합쳐 한 달 수익을 계산해 드려요.</p>
+
+    <div class="card">
+      <h2 style="margin-top:0">① 내 게임에서 Plus 가입 유도</h2>
+      <div class="field">
+        <label for="newsubs">한 달에 새로 유료 가입하는 인원</label>
+        <input id="newsubs" type="text" inputmode="numeric" value="20" autocomplete="off">
+        <div class="hint">내 게임의 가입 안내창으로 가입해 결제까지 간 사람. 무료 체험만 하고 그만두면 0로벅스예요.</div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="keep2">2개월째에도 남는 비율 (%)</label>
+          <input id="keep2" type="text" inputmode="decimal" value="70" autocomplete="off">
+          <div class="hint">가정값이에요. 처음 가입한 인원 기준</div>
+        </div>
+        <div class="field">
+          <label for="keep3">3개월째에도 남는 비율 (%)</label>
+          <input id="keep3" type="text" inputmode="decimal" value="50" autocomplete="off">
+          <div class="hint">가정값이에요. 처음 가입한 인원 기준</div>
+        </div>
+      </div>
+
+      <h2>② 비공개 서버에서 노는 Plus 구독자</h2>
+      <div class="row">
+        <div class="field">
+          <label for="price">비공개 서버 월 가격 (로벅스)</label>
+          <input id="price" type="text" inputmode="numeric" value="100" autocomplete="off">
+          <div class="hint">유료 서버가 없으면 아래 인원을 0으로</div>
+        </div>
+        <div class="field">
+          <label for="players">월 60분 이상 노는 Plus 구독자</label>
+          <input id="players" type="text" inputmode="numeric" value="5" autocomplete="off">
+          <div class="hint">서버를 직접 만든 본인의 시간만 셉니다</div>
+        </div>
+      </div>
+
+      <h2>③ 게임 안에서 일어나는 로벅스 송금</h2>
+      <div class="row">
+        <div class="field">
+          <label for="tcount">한 달 송금 횟수</label>
+          <input id="tcount" type="text" inputmode="numeric" value="30" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="tamount">1회 평균 송금액 (로벅스)</label>
+          <input id="tamount" type="text" inputmode="numeric" value="100" autocomplete="off">
+          <div class="hint">한 번에 10~500로벅스만 가능</div>
+        </div>
+      </div>
+      <div class="result" id="result" aria-live="polite"></div>
+    </div>
+
+    <h2>처음 6개월은 이렇게 쌓여요</h2>
+    <p>가입 유치 보상은 한 사람에게서 석 달 동안만 나옵니다. 그래서 새 가입이 매달 똑같이 들어오면 첫 두 달은 늘어나다가 3개월째부터 일정해집니다. 게다가 모든 수익에는 60일 보류가 있어서, 손에 들어오는 시점은 약 두 달 뒤예요.</p>
+    <div class="table-scroll"><table id="monthTable"></table></div>
+
+    <h2>사용법</h2>
+    <p>아직 Plus 안내를 붙이지 않았다면 ①의 인원을 작게(예: 하루 방문자가 적은 게임이라면 5명) 잡고 시작해 보세요. ②는 유료 비공개 서버를 켠 게임만, ③은 친구에게 로벅스를 보낼 이유가 있는 게임(선물, 팁 상자 같은 장치)만 해당됩니다. 해당 없는 칸은 0을 넣으면 그 항목은 빠집니다.</p>
+
+    <h2>계산 원리</h2>
+    <h3>① 가입 유치: 250 × 남아 있는 달</h3>
+    <p>내 게임에서 <code>PromptRobloxSubscriptionPurchase</code>로 띄운 안내창을 통해 가입한 사람에 대해, 처음 3개월 동안 매달 250로벅스를 받습니다(최대 750). 매달 새 가입이 N명이고 2·3개월째 잔존율이 각각 a, b라면, 3개월째부터의 월 수익은 <code>250 × N × (1 + a + b)</code>입니다.</p>
+    <p>예를 들어 매달 20명, 2개월째 70%, 3개월째 50%라면 첫 달은 5,000, 둘째 달은 8,500, 셋째 달부터는 250 × 20 × 2.2 = <b>11,000로벅스</b>입니다. 한 사람에게서 평균적으로 기대하는 금액은 750이 아니라 250 × 2.2 = 550로벅스인 셈이에요.</p>
+    <h3>② 비공개 서버: 서버 가격의 몫, 1명당 최대 100</h3>
+    <p>Plus 구독자는 유료 비공개 서버를 무료로 만들 수 있고, 대신 로블록스가 보상합니다. 지난 30일 동안 내 서버에 누적 60분 이상 머물렀고, 그 사람이 오래 쓴 유료 비공개 서버 상위 5곳 안에 내 서버가 있어야 해요. 금액은 <code>min(서버 가격 × 70%, 100)</code>입니다. 공식 예시에서는 가격 100이면 70, 가격 200이면 140이 아니라 100, 가격 50이면 35입니다. 일반 구독자가 내는 구독료까지 함께 보려면 <a href="../private-server/">비공개 서버 수익 계산기</a>를 쓰세요.</p>
+    <h3>③ 송금: 보낸 금액의 10%</h3>
+    <p>Plus 구독자가 내 게임의 송금 창(<code>PromptRobuxTransferAsync</code>)으로 로벅스를 보내면 받는 사람이 90%, 내 게임이 10%를 가져갑니다. 100로벅스를 보내면 90과 10이에요. 한 번에 10~500로벅스이므로, 횟수 30번에 평균 100로벅스면 30 × 100 × 10% = 300로벅스입니다. 공식 문서에 소수점 처리 방식은 없어서 이 계산기는 소수 첫째 자리까지 그대로 보여 줍니다.</p>
+
+    <h2>DevEx(현금화)는 되나요?</h2>
+    <p>세 가지를 똑같이 보면 안 됩니다. 공식 문서가 <b>DevEx 대상이라고 직접 적어 둔 것은 송금 몫(③)</b>입니다. 가입 유치 보상과 비공개 서버 보상은 Roblox Plus 문서에 DevEx 대상 여부가 적혀 있지 않으니, 현금화 계획에 넣기 전에 <a href="https://create.roblox.com/docs/production/monetization/developer-exchange" rel="nofollow">Developer Exchange 공식 문서</a>를 확인하세요. 환산액이 궁금하면 <a href="../">로벅스 계산기</a>의 DevEx 탭을 쓰면 됩니다.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>웹사이트에서 가입한 사람이 내 게임을 해도 750로벅스를 받나요?</summary>
+      <p>아니요. 유치 보상은 내 게임에서 <code>PromptRobloxSubscriptionPurchase</code> 안내창으로 가입한 경우에만 나옵니다. 비공개 서버 페이지나 구매 창에서 보이는 Plus 안내로 가입한 경우도 해당되지 않아요. 다만 그 사람이 내 유료 비공개 서버를 쓰거나 내 게임에서 송금하면 ②·③은 가입 경로와 상관없이 쌓입니다.</p>
+    </details>
+    <details>
+      <summary>구독자가 한 달 만에 해지하면 어떻게 되나요?</summary>
+      <p>보상은 처음 3개월 중 구독이 유지되는 달에 대해서만 나오므로, 첫 달 결제 뒤 해지하면 250로벅스로 끝납니다. 그래서 계산기에 잔존율 칸을 따로 두었어요. 실제 비율은 게임마다 다르니 크리에이터 허브의 수익 창출 → Roblox Plus 화면에서 내 게임 수치를 보고 바꿔 넣으세요.</p>
+    </details>
+    <details>
+      <summary>Plus 구독자가 게임패스를 할인받으면 내 수익이 줄어드나요?</summary>
+      <p>줄지 않습니다. 10%(셋째 달부터 20%) 할인은 로블록스가 부담해서, 100로벅스 아이템을 구독자가 90이나 80에 사도 만드는 사람의 몫은 70으로 같습니다. 그래서 이 계산기에는 할인 항목이 없어요. 게임패스 몫 계산은 <a href="../">로벅스 계산기</a>에서 하세요.</p>
+    </details>
+    <details>
+      <summary>가입하면 보상 아이템을 줘도 되나요?</summary>
+      <p>공식 문서의 예시가 바로 그 방식입니다. 가입 직후 전용 구역으로 보내 주는 코드가 실려 있어요. 문서는 안내창이 닫힌 것만으로 지급하지 말고, 서버에서 <code>HasRobloxSubscription</code>이 실제로 바뀐 것을 확인한 뒤 주라고 합니다. 이미 구독 중인 사람에게는 바로 지급하면 됩니다.</p>
+    </details>
+    <details>
+      <summary>송금으로 받은 로벅스도 현금화되나요?</summary>
+      <p>받는 사람 기준으로는 안 됩니다. 송금받은 로벅스는 DevEx 대상이 아니라고 공식 문서에 적혀 있어요. 반면 송금 때 내 게임이 가져가는 10%는 DevEx 대상입니다.</p>
+    </details>
+
+    <h2>출처와 기준일</h2>
+    <ul class="source">
+      <li>가입 유치 보상(월 250·3개월·최대 750, 무료 체험 제외, 60일 보류), 비공개 서버 보상(60분·상위 5곳·최대 100, 70% 예시), 송금 10%·DevEx 대상, 할인 보조: <a href="https://create.roblox.com/docs/production/monetization/roblox-plus" rel="nofollow">Roblox Creator Hub – Roblox Plus</a></li>
+      <li>송금 1회 10~500로벅스, 10%·90% 분배: <a href="https://create.roblox.com/docs/production/monetization/robux-transfers" rel="nofollow">Roblox Creator Hub – Robux transfers</a></li>
+      <li>확인 날짜: 2026년 12월 25일. 잔존율과 인원은 공식 수치가 아니라 직접 바꾸는 가정값입니다. 비공개 서버의 70%는 공식 예시 표의 비율입니다.</li>
+    </ul>
+
+    <section class="related">
+      <h2>이것도 함께 보세요</h2>
+      <ul>
+        <li><a href="../private-server/">비공개 서버 수익 계산기<span>월 구독료 × 구독자 수 + Plus 보상</span></a></li>
+        <li><a href="../../guide/roblox-monetization/">로블록스 게임 수익화 가이드<span>게임패스·개발자 상품·구독·광고·DevEx 총정리</span></a></li>
+        <li><a href="../">로벅스 계산기<span>로벅스↔원화, DevEx 수익, 게임패스 수수료</span></a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    © 2026 틈새계산기 · Roblox, Robux는 Roblox Corporation의 상표입니다. 이 사이트는 Roblox와 제휴하지 않은 비공식 도구입니다.
+  </div>
+</footer>
+<script src="plus.js?v=1"></script>
+<script data-goatcounter="https://jiseongjji.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
