@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://jiseongjji.github.io/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://jiseongjji.github.io/roblox/</loc>
@@ -106,7 +106,7 @@
   </url>
   <url>
     <loc>https://jiseongjji.github.io/ps-store-refund/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://jiseongjji.github.io/roblox/private-server/</loc>
@@ -122,7 +122,7 @@
   </url>
   <url>
     <loc>https://jiseongjji.github.io/roblox-refund/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://jiseongjji.github.io/guide/roblox-team-checklist/</loc>
@@ -135,5 +135,9 @@
   <url>
     <loc>https://jiseongjji.github.io/suitcase-test/</loc>
     <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://jiseongjji.github.io/guide/game-subscription-cancel/</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
 </urlset>
