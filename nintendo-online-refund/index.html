@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>닌텐도 스위치 온라인 해지 환불 계산기 – 중도 해지하면 얼마 돌려받나</title>
+<meta name="description" content="Nintendo Switch Online 12개월 이용권을 중도 해지하면 얼마를 돌려받을까? 시작일을 넣으면 7일 청약 철회 가능 여부, 위약금 10% 뒤 남은 기간 환급 예상액, 플랜 전환 할인액을 한국닌텐도 공식 안내 기준으로 계산합니다.">
+<link rel="canonical" href="https://jiseongjji.github.io/nintendo-online-refund/">
+<meta property="og:title" content="닌텐도 스위치 온라인 해지 환불 계산기">
+<meta property="og:description" content="7일 청약 철회, 위약금 10% 뒤 남은 기간 환급, 플랜 전환 할인까지 공식 안내 기준으로 계산">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jiseongjji.github.io/nintendo-online-refund/">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../">틈새<span>계산기</span></a>
+    <nav><a href="../">전체 목록</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumb"><a href="../">홈</a> › 닌텐도 온라인 해지 환불 계산기</div>
+    <h1>닌텐도 스위치 온라인 해지 환불 계산기</h1>
+    <p class="lead">“12개월 이용권을 끊었는데 몇 달 안 했어요. 지금 해지하면 돌려받나요?” 한국닌텐도 안내에는 <b>7일 이내 미사용이면 전액</b>, 사용했더라도 <b>1개월이 넘는 이용권은 위약금 10%를 떼고 남은 기간만큼</b> 환급이라는 조건이 있습니다. 시작일을 넣으면 어느 쪽인지, 대략 얼마인지 계산해 드려요.</p>
+
+    <div class="card">
+      <div class="field">
+        <label for="plan">이용권</label>
+        <select id="plan">
+          <option value="24900,365" selected>개인 플랜 12개월 – 24,900원</option>
+          <option value="49900,365">개인 플랜 + 추가 팩 12개월 – 49,900원</option>
+          <option value="47900,365">패밀리 플랜 12개월 – 47,900원</option>
+          <option value="84900,365">패밀리 플랜 + 추가 팩 12개월 – 84,900원</option>
+          <option value="5900,30">개인 플랜 1개월 – 5,900원</option>
+        </select>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="price">실제로 낸 금액 (원)</label>
+          <input id="price" type="text" inputmode="numeric" value="24900" autocomplete="off">
+          <div class="hint">할인을 받았거나 가격이 달랐다면 고쳐 주세요.</div>
+        </div>
+        <div class="field">
+          <label for="buy">어떻게 샀나요?</label>
+          <select id="buy">
+            <option value="auto" selected>자동 연장 결제</option>
+            <option value="once">이용권 번호·1회 구매</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="start">이 이용권의 이용 시작일</label>
+          <input id="start" type="date">
+        </div>
+        <div class="field">
+          <label for="cancel">해지를 신청하는 날</label>
+          <input id="cancel" type="date">
+        </div>
+      </div>
+      <div class="field">
+        <label for="used">이 이용권으로 서비스를 썼나요?</label>
+        <select id="used">
+          <option value="yes" selected>썼어요 (온라인 플레이, 클래식 게임 등)</option>
+          <option value="no">한 번도 안 썼어요</option>
+        </select>
+      </div>
+      <div class="result" id="result" aria-live="polite"></div>
+    </div>
+
+    <h2>해지 말고 플랜을 바꾼다면</h2>
+    <p>개인 플랜에서 패밀리 플랜이나 추가 팩으로 <b>전환</b>하면 환급 대신 새 이용권 값이 남은 일수만큼 깎입니다. 공식 안내의 금액은 개인 플랜이 남은 1일당 70원, 패밀리 플랜이 1일당 130원입니다.</p>
+    <div class="card">
+      <div class="row">
+        <div class="field">
+          <label for="now">지금 플랜</label>
+          <select id="now">
+            <option value="70" selected>개인 플랜 (1일 70원)</option>
+            <option value="130">패밀리 플랜 (1일 130원)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="days">남은 이용 일수</label>
+          <input id="days" type="text" inputmode="numeric" value="200" autocomplete="off">
+        </div>
+      </div>
+      <div class="result" id="swap" aria-live="polite"></div>
+    </div>
+
+    <h2>사용법</h2>
+    <p>이용권 종류를 고르고, 이 이용권이 시작된 날을 넣으세요. 시작일과 남은 기간은 닌텐도 어카운트의 Nintendo Switch Online 화면에서 확인하면 됩니다. 이용권을 여러 장 이어 붙여 만료일이 1년 넘게 밀려 있다면, 이 계산기는 <b>한 장</b> 기준이라 실제와 다를 수 있어요.</p>
+    <p>환급을 받으려면 자동 연장을 끄는 것만으로는 안 됩니다. <b>갱신 정지</b>는 다음 결제를 막을 뿐이고 지금 기간은 끝까지 쓰게 돼요. 돈을 돌려받고 싶다면 <a href="https://support-kr.nintendo.com/hc/ko/requests/new" rel="nofollow">한국닌텐도 온라인 고객 상담</a>이나 고객지원 전화 1670-9900(평일 9시 30분~17시 30분, 토·일·공휴일과 회사 휴일 제외)으로 요청하세요.</p>
+
+    <h2>계산 원리</h2>
+    <h3>7일 이내, 안 썼다면 전액</h3>
+    <p>자동 연장 결제로 산 이용권은 <b>해당 이용 기간이 시작된 날부터 7일 이내에 사용하지 않은 경우</b> 청약 철회를 할 수 있고 대금 전액을 돌려받습니다. 갱신될 때마다 새 이용권으로 다시 따집니다. 계산기는 시작일 + 7일을 마지막 날로 보지만, 날짜를 세는 방식까지는 안내에 없으니 마감에 걸치지 말고 일찍 신청하세요.</p>
+    <h3>썼다면: 1개월 초과 이용권만 중도 해지</h3>
+    <p>공식 문장은 “상품 대금의 10%를 위약금으로 공제한 후, 잔여 이용 기간에 비례한 금액을 환급”입니다. 이 문장은 두 가지로 계산할 수 있어서 계산기는 <b>범위</b>로 보여 줍니다.</p>
+    <p>예시: 24,900원 12개월 이용권을 시작 100일 뒤에 해지하면 남은 일수는 265일.</p>
+    <ul>
+      <li>10%를 먼저 떼고 남은 비율을 곱하면: 22,410 × 265 ÷ 365 = 약 <b>16,270원</b></li>
+      <li>남은 비율만큼 계산한 뒤 10%(2,490원)를 빼면: 24,900 × 265 ÷ 365 − 2,490 = 약 <b>15,588원</b></li>
+    </ul>
+    <p>기간은 일 단위로 셉니다(고객지원 안내가 “남은 일수 기준”). 신청일 당일을 쓴 날로 칠지, 원 단위 처리를 어떻게 할지는 공개돼 있지 않아 며칠분의 차이가 날 수 있어요.</p>
+    <p class="note">이 조건은 한국닌텐도의 <b>자동 연장 결제</b> 안내에 적힌 것입니다. 오프라인·스토어에서 산 이용권 번호처럼 1회 구매한 경우의 계산식은 공개된 것을 찾지 못했어요. 고객지원 FAQ는 사용 개시 여부와 잔여 일수를 확인해 남은 일수 기준으로 환불한다고만 안내합니다. 최종 금액은 닌텐도가 정합니다.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>1개월 이용권도 중간에 해지하면 환불되나요?</summary>
+      <p>자동 연장 결제 안내의 중도 해지 조건은 “이용권의 기간이 1개월을 초과하는 경우”입니다. 30일 이용권은 이 조건에 해당하지 않고, 7일 이내에 쓰지 않았을 때의 청약 철회만 분명하게 적혀 있어요. 사정이 있다면 고객지원에 문의해 보세요.</p>
+    </details>
+    <details>
+      <summary>자동 연장을 끄면 남은 돈이 자동으로 들어오나요?</summary>
+      <p>아니요. 갱신 정지는 다음 기간이 연장되지 않게 할 뿐입니다. 결제는 이용 기간이 끝나기 48시간 전에 이뤄지므로, 다음 결제를 막으려면 그 전에 꺼야 해요. 자세한 순서는 <a href="../guide/game-subscription-cancel/">게임 구독 해지 가이드</a>에 있습니다.</p>
+    </details>
+    <details>
+      <summary>해지하면 클라우드 저장 데이터는 사라지나요?</summary>
+      <p>가입 기간이 끝나거나 이용을 정지하면 서버에 맡긴 저장 데이터를 쓸 수 없게 되고, 180일 이내에 다시 가입하면 이전 데이터를 다시 쓸 수 있다고 안내합니다. 본체에 저장된 데이터와는 별개예요.</p>
+    </details>
+    <details>
+      <summary>패밀리 플랜으로 바꾸면 남은 개인 플랜 기간이 더해지나요?</summary>
+      <p>더해지지 않습니다. 닌텐도 e숍이나 Nintendo Store에서 전환용 이용권을 사면 남은 일수에 따라 값이 할인되고, 전환이 끝나면 이전 플랜의 남은 기간은 0일이 됩니다.</p>
+    </details>
+    <details>
+      <summary>잠깐 멈췄다가 다시 이어서 쓸 수 있나요?</summary>
+      <p>공식 안내에 일시적으로 이용을 멈추거나 당일 이용을 중지하는 것은 불가능하다고 적혀 있습니다.</p>
+    </details>
+
+    <h2>출처와 기준일</h2>
+    <ul class="source">
+      <li>7일 청약 철회, 1개월 초과 이용권의 해지와 위약금 10%, 갱신 정지, 결제 48시간 전: <a href="https://ec.nintendo.com/KR/ko/support/subscription" rel="nofollow">닌텐도 – 자동 연장 결제에 대하여</a> (2026년 12월 28일 확인)</li>
+      <li>남은 일수 기준 환불, 플랜 전환 할인(1일 70원·130원), 일시 정지 불가, 저장 데이터 180일: <a href="https://support.nintendo.com/kr/switch/nintendo_switch_online/06.html" rel="nofollow">닌텐도 서포트 – 플랜 등의 변경·이용 정지</a> (2026년 12월 28일 확인)</li>
+      <li>환불 문의: <a href="https://support.nintendo.com/kr/faq/kr_174/index.html" rel="nofollow">닌텐도 서포트 FAQ – 환불·플랜 변경</a> (2026년 12월 28일 확인)</li>
+      <li>전환 뒤 남은 기간 0일: <a href="https://www.nintendo.com/kr/nintendo-switch-online/faq/" rel="nofollow">Nintendo Switch Online 자주 하는 질문</a> (2026년 12월 28일 확인)</li>
+      <li>이용권 가격(세금 포함): <a href="https://www.nintendo.com/kr/hardware/switch/onlineservice/pricing/" rel="nofollow">Nintendo Switch Online 요금 플랜</a> (2026년 12월 28일 확인)</li>
+    </ul>
+
+    <section class="related">
+      <h2>이것도 함께 보세요</h2>
+      <ul>
+        <li><a href="../guide/game-subscription-cancel/">게임 구독 해지 방법과 마감일 확인<span>다음 결제를 막으려면 언제까지 꺼야 할까</span></a></li>
+        <li><a href="../ps-store-refund/">PS 스토어 환불 가능 여부 확인<span>PS Plus 일할 환불 예상액</span></a></li>
+        <li><a href="../app-store-refund/">앱스토어 환불 기간 확인<span>아이폰 결제·구독 환불 기준</span></a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    © 2026 틈새계산기 · 모든 계산은 브라우저 안에서만 이루어집니다.
+  </div>
+</footer>
+<script src="refund.js?v=1"></script>
+<script data-goatcounter="https://jiseongjji.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
