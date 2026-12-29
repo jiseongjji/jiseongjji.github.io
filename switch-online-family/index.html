@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>닌텐도 온라인 패밀리 플랜 1인당 요금 계산기 – 몇 명부터 이득일까</title>
+<meta name="description" content="Nintendo Switch Online 패밀리 플랜(최대 8명)을 나눠 내면 1인당 얼마일까? 인원수와 추가 팩이 필요한 사람 수를 넣으면 개인 플랜과 비교해 가장 싼 조합과 1인당 금액을 계산합니다.">
+<link rel="canonical" href="https://jiseongjji.github.io/switch-online-family/">
+<meta property="og:title" content="닌텐도 온라인 패밀리 플랜 1인당 요금 계산기">
+<meta property="og:description" content="몇 명부터 패밀리 플랜이 이득인지, 추가 팩은 누가 필요한지까지 한 번에 비교">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jiseongjji.github.io/switch-online-family/">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../">틈새<span>계산기</span></a>
+    <nav><a href="../">전체 목록</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumb"><a href="../">홈</a> › 닌텐도 온라인 패밀리 플랜 계산기</div>
+    <h1>닌텐도 온라인 패밀리 플랜 1인당 요금 계산기</h1>
+    <p class="lead">“셋이 나눠 내면 얼마야?”, “나만 추가 팩이 필요한데 다 같이 올려야 하나?” 인원수와 추가 팩을 원하는 사람 수를 고르면 <b>개인 플랜과 패밀리 플랜의 조합</b> 중 12개월 값이 가장 싼 쪽을 찾아 드려요.</p>
+    <p class="note">먼저 확인하세요. 한국닌텐도 안내에 따르면 Nintendo Switch Online은 <b>성인(19세가 되는 해의 1월 1일부터)</b>만 이용할 수 있습니다. 인원수에는 성인 어카운트만 세어 주세요.</p>
+
+    <div class="card">
+      <div class="row">
+        <div class="field">
+          <label for="people">같이 쓸 성인 어카운트 수</label>
+          <select id="people">
+            <option value="1">1명</option>
+            <option value="2">2명</option>
+            <option value="3" selected>3명</option>
+            <option value="4">4명</option>
+            <option value="5">5명</option>
+            <option value="6">6명</option>
+            <option value="7">7명</option>
+            <option value="8">8명</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pack">그중 추가 팩이 필요한 사람</label>
+          <select id="pack"></select>
+          <div class="hint">게임큐브 등 추가 팩 콘텐츠를 즐길 사람 수예요.</div>
+        </div>
+      </div>
+      <div class="result" id="result" aria-live="polite"></div>
+    </div>
+
+    <h2>혼자라면: 1개월권을 몇 번까지 사는 게 쌀까</h2>
+    <p>개인 플랜(추가 팩 없음)에는 30일권(5,900원)도 있습니다. 방학이나 신작이 나온 달에만 온라인을 쓴다면 비교해 보세요.</p>
+    <div class="card">
+      <div class="field">
+        <label for="months">1년 중 온라인을 쓸 달 수</label>
+        <select id="months">
+          <option value="1">1개월</option>
+          <option value="2">2개월</option>
+          <option value="3" selected>3개월</option>
+          <option value="4">4개월</option>
+          <option value="5">5개월</option>
+          <option value="6">6개월</option>
+          <option value="8">8개월</option>
+          <option value="10">10개월</option>
+          <option value="12">12개월</option>
+        </select>
+      </div>
+      <div class="result" id="monthly" aria-live="polite"></div>
+    </div>
+
+    <h2>인원수별 1인당 요금표</h2>
+    <p>패밀리 플랜 12개월 값을 똑같이 나눴을 때입니다. 원 단위는 올림했어요. 개인 플랜 12개월은 기본 24,900원, 추가 팩 포함 49,900원입니다.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>인원</th><th>패밀리 기본<br>47,900원</th><th>패밀리 + 추가 팩<br>84,900원</th></tr></thead>
+        <tbody>
+          <tr><td>1명</td><td>47,900원</td><td>84,900원</td></tr>
+          <tr><td>2명</td><td>23,950원</td><td>42,450원</td></tr>
+          <tr><td>3명</td><td>15,967원</td><td>28,300원</td></tr>
+          <tr><td>4명</td><td>11,975원</td><td>21,225원</td></tr>
+          <tr><td>5명</td><td>9,580원</td><td>16,980원</td></tr>
+          <tr><td>6명</td><td>7,984원</td><td>14,150원</td></tr>
+          <tr><td>7명</td><td>6,843원</td><td>12,129원</td></tr>
+          <tr><td>8명</td><td>5,988원</td><td>10,613원</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>사용법</h2>
+    <p>위 칸에서 온라인을 함께 쓸 성인 수를 고르고, 그중 추가 팩을 원하는 사람 수를 고릅니다. 결과에는 가장 싼 조합이 먼저 나오고, 아래에 다른 조합의 12개월 합계가 같이 나와요. 나눠 내는 방법은 공식 규칙이 아니라 <b>똑같이 나누는 것을 가정</b>한 예시이니, 추가 팩을 혼자 원한다면 차액을 더 내는 식으로 정해도 됩니다.</p>
+
+    <h2>계산 원리</h2>
+    <h3>패밀리 플랜은 “패밀리” 단위</h3>
+    <p>이용권을 산 닌텐도 어카운트와 같은 패밀리의 멤버 전원(최대 8어카운트)이 이용합니다. 패밀리 관리자가 아니어도 살 수 있어요. 반대로 산 사람이나 본인이 패밀리에서 나가면 그 시점부터 쓸 수 없습니다.</p>
+    <h3>비교하는 조합</h3>
+    <ul>
+      <li>모두 개인 플랜: (기본 원하는 사람 × 24,900원) + (추가 팩 원하는 사람 × 49,900원)</li>
+      <li>패밀리 기본 47,900원: 추가 팩이 필요 없을 때</li>
+      <li>패밀리 + 추가 팩 84,900원: 전원이 추가 팩까지 이용</li>
+      <li>나눠 갖기: 기본만 쓰는 2명 이상은 패밀리 기본, 추가 팩을 원하는 사람은 <b>그 패밀리 밖에서</b> 개인 플랜 + 추가 팩</li>
+    </ul>
+    <p>마지막 조합에 “패밀리 밖에서”라는 조건이 붙는 이유가 있습니다. 공식 안내상 패밀리 플랜에 가입해 있는 동안에는 <b>개인 플랜 이용권을 사거나 등록할 수 없기</b> 때문에, 같은 패밀리 안에서 한 사람만 개인 추가 팩을 얹을 수는 없어요.</p>
+    <h3>예시: 3명 중 1명만 추가 팩을 원할 때</h3>
+    <ul>
+      <li>모두 개인 플랜: 49,900 + 24,900 × 2 = 99,700원</li>
+      <li>패밀리 + 추가 팩: <b>84,900원</b> (1인당 28,300원)</li>
+      <li>2명은 패밀리 기본, 1명은 패밀리 밖에서 개인 추가 팩: 47,900 + 49,900 = 97,800원</li>
+    </ul>
+    <p>세 가지 중에는 다 같이 올리는 쪽이 12,900원 이상 쌉니다. 그런데 <b>2명 중 1명</b>이라면 개인 플랜 두 개(74,800원)가 패밀리 + 추가 팩(84,900원)보다 쌉니다.</p>
+    <p>혼자 30일권을 살 때는 5,900 × 달 수를 24,900원과 비교합니다. 4개월이면 23,600원으로 30일권이, 5개월이면 29,500원으로 12개월권이 쌉니다.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>몇 명부터 패밀리 플랜이 이득인가요?</summary>
+      <p>12개월 기준으로 2명부터입니다. 다만 2명이면 기본 플랜의 차이는 1,900원(49,800원 → 47,900원)뿐이에요. 3명이면 26,800원 차이가 납니다. 추가 팩을 둘 다 원하면 2명일 때도 14,900원 쌉니다.</p>
+    </details>
+    <details>
+      <summary>개인 플랜 기간이 남아 있는 사람은 어떻게 되나요?</summary>
+      <p>패밀리 플랜에 가입할 수는 있지만 개인 플랜의 유효 기한은 바뀌지 않고 그대로 흘러갑니다. 두 기간은 따로 관리돼 합쳐지지 않아요. 전환용 이용권을 사면 남은 일수만큼 할인받는 방법이 있는데, 할인액은 <a href="../nintendo-online-refund/">해지 환불 계산기의 플랜 전환 칸</a>에서 확인할 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>같은 집에 살아야 하나요? 본체가 달라도 되나요?</summary>
+      <p>이용권을 산 사람과 다른 Nintendo Switch 본체에서도 이용할 수 있다고 안내합니다. 기준은 본체나 집이 아니라 닌텐도 어카운트의 <b>패밀리</b> 설정이에요.</p>
+    </details>
+    <details>
+      <summary>9명 이상이면요?</summary>
+      <p>패밀리 플랜 하나는 최대 8어카운트까지입니다. 이 계산기는 한 패밀리 안(8명까지)만 비교합니다.</p>
+    </details>
+    <details>
+      <summary>패밀리 플랜도 한 달권이 있나요?</summary>
+      <p>없습니다. 패밀리 플랜은 추가 팩 여부와 상관없이 12개월(365일) 이용권만 있어요.</p>
+    </details>
+
+    <h2>출처와 기준일</h2>
+    <ul class="source">
+      <li>이용권 가격(30일 5,900원, 12개월 24,900원·49,900원, 패밀리 47,900원·84,900원): <a href="https://www.nintendo.com/kr/hardware/switch/onlineservice/pricing/" rel="nofollow">Nintendo Switch Online 요금 플랜</a> (2026년 12월 30일 확인)</li>
+      <li>패밀리 최대 8어카운트, 성인 이용 제한, 패밀리에서 나갈 때, 개인 이용권 구입·교환 불가, 기간 합산 안 됨: <a href="https://support.nintendo.com/kr/switch/nintendo_switch_online/03.html" rel="nofollow">닌텐도 서포트 – 요금 플랜</a> (2026년 12월 30일 확인)</li>
+      <li>패밀리 플랜은 12개월권만, 전환용 이용권: <a href="https://www.nintendo.com/kr/nintendo-switch-online/faq/" rel="nofollow">Nintendo Switch Online 자주 하는 질문</a> (2026년 12월 30일 확인)</li>
+    </ul>
+
+    <section class="related">
+      <h2>이것도 함께 보세요</h2>
+      <ul>
+        <li><a href="../nintendo-online-refund/">닌텐도 스위치 온라인 해지 환불 계산기<span>중도 해지하면 얼마 돌려받나</span></a></li>
+        <li><a href="../guide/game-subscription-cancel/">게임 구독 해지 방법과 마감일 확인<span>다음 결제를 막으려면 언제까지</span></a></li>
+        <li><a href="../storage-size/">SSD·USB 실제 용량 계산기<span>512GB가 476GB로 보이는 이유</span></a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    © 2026 틈새계산기 · 모든 계산은 브라우저 안에서만 이루어집니다.
+  </div>
+</footer>
+<script src="family.js?v=1"></script>
+<script data-goatcounter="https://jiseongjji.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
