@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS Plus 가격 비교 계산기 – 에센셜·스페셜·프리미엄 월 환산 (2027)</title>
+<meta name="description" content="PS Plus 에센셜·스페셜·프리미엄의 1·3·12개월 가격을 월 환산으로 비교하고, 쓸 개월 수를 넣으면 가장 싼 이용권 조합을 알려 주는 계산기입니다. 한국 PlayStation 공식 가격 기준.">
+<link rel="canonical" href="https://jiseongjji.github.io/ps-plus-price/">
+<meta property="og:title" content="PS Plus 가격 비교 계산기">
+<meta property="og:description" content="몇 달 쓸지에 따라 가장 싼 PS Plus 이용권 조합과 등급별 차액">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jiseongjji.github.io/ps-plus-price/">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../">틈새<span>계산기</span></a>
+    <nav><a href="../">전체 목록</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumb"><a href="../">홈</a> › PS Plus 가격 비교 계산기</div>
+    <h1>PS Plus 가격 비교 계산기</h1>
+    <p class="lead">“방학 두 달만 할 건데 1개월권 두 번이 나을까, 3개월권이 나을까?” 등급과 <b>실제로 쓸 개월 수</b>를 고르면 1·3·12개월 이용권을 섞어 가장 싼 조합을 찾고, 에센셜·스페셜·프리미엄의 차액도 같이 보여 드려요.</p>
+
+    <div class="card">
+      <div class="row">
+        <div class="field">
+          <label for="tier">등급</label>
+          <select id="tier">
+            <option value="essential">에센셜</option>
+            <option value="special">스페셜</option>
+            <option value="premium">프리미엄</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="months">PS Plus를 쓸 개월 수</label>
+          <select id="months"></select>
+        </div>
+      </div>
+      <div class="result" id="result" aria-live="polite"></div>
+      <h3>같은 기간, 등급별 최저 금액</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>등급</th><th>최저 금액</th><th>에센셜과 차액</th></tr></thead>
+          <tbody id="compare"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2>PS Plus 월 환산 가격표</h2>
+    <p>괄호 안은 한 달로 나눈 값입니다(원 단위 반올림). 2027년 1월 1일 한국 PlayStation 사이트에 표시된 가격이에요.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>등급</th><th>1개월</th><th>3개월</th><th>12개월</th></tr></thead>
+        <tbody>
+          <tr><td>에센셜</td><td>12,000원</td><td>31,000원<br>(10,333)</td><td>86,400원<br>(7,200)</td></tr>
+          <tr><td>스페셜</td><td>18,000원</td><td>50,500원<br>(16,833)</td><td>145,800원<br>(12,150)</td></tr>
+          <tr><td>프리미엄</td><td>21,000원</td><td>59,500원<br>(19,833)</td><td>171,000원<br>(14,250)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>등급마다 무엇이 다른가</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>혜택</th><th>에센셜</th><th>스페셜</th><th>프리미엄</th></tr></thead>
+        <tbody>
+          <tr><td>월간 게임, 온라인 멀티플레이, 할인, 클라우드 스토리지, 셰어플레이</td><td>○</td><td>○</td><td>○</td></tr>
+          <tr><td>게임 카탈로그, Ubisoft+ Classics</td><td>–</td><td>○</td><td>○</td></tr>
+          <tr><td>클래식 카탈로그, 게임 체험판, 클라우드 스트리밍</td><td>–</td><td>–</td><td>○</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>친구와 온라인 대전만 하면 되는 사람은 에센셜, 카탈로그에서 골라 할 게임이 있는 사람은 스페셜부터 봅니다. 12개월권 기준으로 스페셜은 에센셜보다 1년에 59,400원, 프리미엄은 스페셜보다 25,200원 더 냅니다.</p>
+
+    <h2>사용법</h2>
+    <p>원하는 등급을 고르고, PS Plus를 켜 둘 개월 수를 넣습니다. 방학 두 달이면 2, 1년 내내 쓰면 12예요. 결과에 이용권 조합과 남는 개월 수가 나옵니다. 표에서 초록색 줄이 지금 고른 등급입니다.</p>
+
+    <h2>계산 원리</h2>
+    <p>12개월권, 3개월권, 1개월권의 개수를 바꿔 가며 <b>필요한 달을 모두 채우는 가장 싼 합계</b>를 고릅니다. 값이 같으면 기간이 더 긴 쪽을 보여 줘요. 계산하는 동안 가격은 바뀌지 않고, 이용권을 끊김 없이 이어서 산다고 가정합니다.</p>
+    <h3>예시: 에센셜을 8개월 쓸 때</h3>
+    <ul>
+      <li>1개월권 8번: 12,000 × 8 = 96,000원</li>
+      <li>3개월권 2번 + 1개월권 2번: 62,000 + 24,000 = <b>86,000원</b></li>
+      <li>12개월권 1번: 86,400원</li>
+    </ul>
+    <p>계산상 최저는 86,000원이지만, <b>400원만 더 내면 4개월이 더 생깁니다.</b> 남는 기간을 쓸 수 있다면 12개월권이 낫죠. 9~12개월을 쓴다면 세 등급 모두 12개월권이 가장 쌉니다.</p>
+    <h3>짧게 쓸 때의 갈림길</h3>
+    <p>2개월은 1개월권 두 번이 3개월권보다 쌉니다(에센셜 24,000원 vs 31,000원). 3개월이면 3개월권이 더 싸요. 세 등급 모두 마찬가지입니다.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>12개월권은 얼마나 할인되나요?</summary>
+      <p>1개월권을 열두 번 사는 것과 비교해 에센셜은 40%, 스페셜과 프리미엄은 32% 싸다고 PlayStation 페이지에 표시돼 있습니다.</p>
+    </details>
+    <details>
+      <summary>기간이 끝나면 자동으로 또 결제되나요?</summary>
+      <p>네. PS Plus는 해지하기 전까지 고른 주기로 자동 결제되는 구독이고, 갱신 때는 그 시점의 PS Store 가격이 적용됩니다. 두 달만 쓸 생각이라면 <a href="../guide/game-subscription-cancel/">해지 방법과 마감일</a>을 미리 확인해 두세요.</p>
+    </details>
+    <details>
+      <summary>1개월 바우처를 스페셜 이용 중에 등록하면요?</summary>
+      <p>PlayStation 안내에 따르면 바우처 금액만큼 지금 쓰는 등급의 기간으로 바뀝니다. 예로 1개월 바우처는 스페셜 3주, 프리미엄 2.5주가 된다고 설명해요. 활성 멤버십이 없으면 표시된 기간만큼 에센셜을 이용합니다.</p>
+    </details>
+    <details>
+      <summary>중간에 등급을 낮추면 바로 바뀌나요?</summary>
+      <p>아니요. 낮은 등급으로 바꾸면 이미 결제해 둔 기간이 끝날 때 적용됩니다. 중도 해지 환불이 궁금하다면 <a href="../ps-store-refund/">PS 스토어 환불 확인</a>에서 볼 수 있어요.</p>
+    </details>
+
+    <h2>출처와 기준일</h2>
+    <ul class="source">
+      <li>등급별 1·3·12개월 가격, 할인율, 등급별 혜택, 자동 결제·등급 변경·바우처 안내: <a href="https://www.playstation.com/ko-kr/ps-plus/" rel="nofollow">PlayStation®Plus (한국)</a> (2027년 1월 1일 확인)</li>
+      <li>가격과 혜택은 바뀔 수 있고 계정에 따라 보이는 제안이 다를 수 있습니다. 결제 화면의 금액이 최종 기준입니다.</li>
+    </ul>
+
+    <section class="related">
+      <h2>이것도 함께 보세요</h2>
+      <ul>
+        <li><a href="../guide/game-subscription-cancel/">게임 구독 해지 방법과 마감일<span>자동 갱신은 언제까지 꺼야 하나</span></a></li>
+        <li><a href="../ps-store-refund/">PS 스토어 환불 가능 여부 확인<span>14일 기준과 PS Plus 일할 환불</span></a></li>
+        <li><a href="../switch-online-family/">닌텐도 온라인 패밀리 플랜 계산기<span>스위치는 몇 명부터 이득일까</span></a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    © 2027 틈새계산기 · 모든 계산은 브라우저 안에서만 이루어집니다.
+  </div>
+</footer>
+<script src="psplus.js?v=1"></script>
+<script data-goatcounter="https://jiseongjji.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
